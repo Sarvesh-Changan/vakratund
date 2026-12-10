@@ -26,6 +26,12 @@ enum ProjectStatus {
   ONGOING
 }
 
+enum ProjectWorkGroup {
+  TURNKEY_PMC
+  REPAIR_RESTORATION
+  OTHER
+}
+
 enum LeadStatus {
   NEW
   CONTACTED
@@ -259,6 +265,10 @@ model Project {
   floorsText    String?
   scopeText     String?
   year          Int?
+  workGroup     ProjectWorkGroup @default(OTHER)
+  periodLabel   String?
+  showOnTrackRecord Boolean      @default(false)
+  trackRecordOrder Int            @default(0)
   status        ProjectStatus   @default(COMPLETED)
   progressPct   Int?
   isFeatured    Boolean         @default(false)
@@ -275,6 +285,25 @@ model Project {
   @@index([publishStatus, isFeatured, sortOrder])
   @@index([serviceId])
   @@index([status, year])
+  @@index([showOnTrackRecord, workGroup, trackRecordOrder])
+}
+
+model TrackRecordEntry {
+  id                 String           @id @default(cuid())
+  workDescription    String
+  scopeOfWork        String
+  clientName         String?
+  showClientName     Boolean          @default(false)
+  status             ProjectStatus    @default(COMPLETED)
+  statusDetails      String?
+  workGroup          ProjectWorkGroup @default(OTHER)
+  sortOrder          Int              @default(0)
+  isPublished        Boolean          @default(false)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([isPublished, workGroup, sortOrder])
+  @@index([status])
 }
 
 model ProjectMedia {
@@ -454,6 +483,7 @@ model SiteSetting {
   whatsappNumber String?
   whatsappMessage String?
   responseTimeText String?
+  companyProfileUrl String?
   address        String?
   mapEmbedUrl    String?
   businessHours  Json?

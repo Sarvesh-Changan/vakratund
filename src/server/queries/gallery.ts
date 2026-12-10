@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import type { GalleryMediaType, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type PublishedGalleryItem = { id: string; title: string; categoryId: string; category: { name: string; slug: string }; yearId: string; year: number; mediaType: GalleryMediaType; publicId: string; url: string; format: string; bytes: number; width: number | null; height: number | null; duration: number | null; caption: string | null; alt: string; isFeatured: boolean; sortOrder: number };
 export type PublishedGalleryCategory = { id: string; name: string; slug: string; count: number; cover: Pick<PublishedGalleryItem, "id" | "title" | "mediaType" | "url" | "publicId" | "width" | "height" | "alt"> };
@@ -39,7 +40,7 @@ async function readPublishedGallery(filter: PublicFilter = {}): Promise<Publishe
 
 export function getPublishedGallery(filter: PublicFilter = {}): Promise<PublishedGalleryItem[]> {
   const tags = ["gallery", ...(filter.categorySlug ? [`gallery:category:${filter.categorySlug}`] : []), ...(filter.year ? [`gallery:year:${filter.year}`] : [])];
-  return unstable_cache(() => readPublishedGallery(filter), ["published-gallery", filter.categorySlug ?? "all", String(filter.year ?? "all"), filter.mediaType ?? "all"], { tags, revalidate: 3600 })();
+  return unstable_cache(() => retryRead(() => readPublishedGallery(filter)), ["published-gallery", filter.categorySlug ?? "all", String(filter.year ?? "all"), filter.mediaType ?? "all"], { tags, revalidate: 3600 })();
 }
 
 async function readGalleryLandingData(filter: PublicFilter = {}): Promise<GalleryLandingData> {
@@ -73,10 +74,10 @@ async function readGalleryLandingData(filter: PublicFilter = {}): Promise<Galler
 
 export function getGalleryLandingData(filter: PublicFilter = {}): Promise<GalleryLandingData> {
   const tags = ["gallery", ...(filter.categorySlug ? [`gallery:category:${filter.categorySlug}`] : []), ...(filter.year ? [`gallery:year:${filter.year}`] : [])];
-  return unstable_cache(() => readGalleryLandingData(filter), ["gallery-landing", filter.categorySlug ?? "all", String(filter.year ?? "all"), filter.mediaType ?? "all"], { tags, revalidate: 3600 })();
+  return unstable_cache(() => retryRead(() => readGalleryLandingData(filter)), ["gallery-landing", filter.categorySlug ?? "all", String(filter.year ?? "all"), filter.mediaType ?? "all"], { tags, revalidate: 3600 })();
 }
 
 export function getFeaturedGallery(limit = 6): Promise<PublishedGalleryItem[]> {
   const safeLimit = Math.min(12, Math.max(1, Math.floor(limit)));
-  return unstable_cache(async () => (await prisma.galleryItem.findMany({ where: { isPublished: true, isFeatured: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }], take: safeLimit, select: publicSelect })).map(toPublic), ["featured-gallery", String(safeLimit)], { tags: ["gallery"], revalidate: 3600 })();
+  return unstable_cache(() => retryRead(async () => (await prisma.galleryItem.findMany({ where: { isPublished: true, isFeatured: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }], take: safeLimit, select: publicSelect })).map(toPublic)), ["featured-gallery", String(safeLimit)], { tags: ["gallery"], revalidate: 3600 })();
 }

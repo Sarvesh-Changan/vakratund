@@ -42,6 +42,7 @@ export type SiteSettingMinAggregateOutputType = {
   whatsappNumber: string | null
   whatsappMessage: string | null
   responseTimeText: string | null
+  companyProfileUrl: string | null
   address: string | null
   mapEmbedUrl: string | null
   foundedYear: number | null
@@ -57,6 +58,7 @@ export type SiteSettingMaxAggregateOutputType = {
   whatsappNumber: string | null
   whatsappMessage: string | null
   responseTimeText: string | null
+  companyProfileUrl: string | null
   address: string | null
   mapEmbedUrl: string | null
   foundedYear: number | null
@@ -73,6 +75,7 @@ export type SiteSettingCountAggregateOutputType = {
   whatsappNumber: number
   whatsappMessage: number
   responseTimeText: number
+  companyProfileUrl: number
   address: number
   mapEmbedUrl: number
   businessHours: number
@@ -102,6 +105,7 @@ export type SiteSettingMinAggregateInputType = {
   whatsappNumber?: true
   whatsappMessage?: true
   responseTimeText?: true
+  companyProfileUrl?: true
   address?: true
   mapEmbedUrl?: true
   foundedYear?: true
@@ -117,6 +121,7 @@ export type SiteSettingMaxAggregateInputType = {
   whatsappNumber?: true
   whatsappMessage?: true
   responseTimeText?: true
+  companyProfileUrl?: true
   address?: true
   mapEmbedUrl?: true
   foundedYear?: true
@@ -133,6 +138,7 @@ export type SiteSettingCountAggregateInputType = {
   whatsappNumber?: true
   whatsappMessage?: true
   responseTimeText?: true
+  companyProfileUrl?: true
   address?: true
   mapEmbedUrl?: true
   businessHours?: true
@@ -240,6 +246,7 @@ export type SiteSettingGroupByOutputType = {
   whatsappNumber: string | null
   whatsappMessage: string | null
   responseTimeText: string | null
+  companyProfileUrl: string | null
   address: string | null
   mapEmbedUrl: string | null
   businessHours: runtime.JsonValue | null
@@ -283,6 +290,7 @@ export type SiteSettingWhereInput = {
   whatsappNumber?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   whatsappMessage?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   responseTimeText?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
+  companyProfileUrl?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   address?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   mapEmbedUrl?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   businessHours?: Prisma.JsonNullableFilter<"SiteSetting">
@@ -303,6 +311,7 @@ export type SiteSettingOrderByWithRelationInput = {
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsappMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   responseTimeText?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyProfileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   mapEmbedUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   businessHours?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -326,6 +335,7 @@ export type SiteSettingWhereUniqueInput = Prisma.AtLeast<{
   whatsappNumber?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   whatsappMessage?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   responseTimeText?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
+  companyProfileUrl?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   address?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   mapEmbedUrl?: Prisma.StringNullableFilter<"SiteSetting"> | string | null
   businessHours?: Prisma.JsonNullableFilter<"SiteSetting">
@@ -346,6 +356,7 @@ export type SiteSettingOrderByWithAggregationInput = {
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsappMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   responseTimeText?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyProfileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   mapEmbedUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   businessHours?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -374,6 +385,7 @@ export type SiteSettingScalarWhereWithAggregatesInput = {
   whatsappNumber?: Prisma.StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
   whatsappMessage?: Prisma.StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
   responseTimeText?: Prisma.StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
+  companyProfileUrl?: Prisma.StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
   mapEmbedUrl?: Prisma.StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
   businessHours?: Prisma.JsonNullableWithAggregatesFilter<"SiteSetting">
@@ -394,6 +406,7 @@ export type SiteSettingCreateInput = {
   whatsappNumber?: string | null
   whatsappMessage?: string | null
   responseTimeText?: string | null
+  companyProfileUrl?: string | null
   address?: string | null
   mapEmbedUrl?: string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -414,6 +427,7 @@ export type SiteSettingUncheckedCreateInput = {
   whatsappNumber?: string | null
   whatsappMessage?: string | null
   responseTimeText?: string | null
+  companyProfileUrl?: string | null
   address?: string | null
   mapEmbedUrl?: string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -434,6 +448,7 @@ export type SiteSettingUpdateInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   responseTimeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mapEmbedUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -454,6 +469,7 @@ export type SiteSettingUncheckedUpdateInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   responseTimeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mapEmbedUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -474,6 +490,7 @@ export type SiteSettingCreateManyInput = {
   whatsappNumber?: string | null
   whatsappMessage?: string | null
   responseTimeText?: string | null
+  companyProfileUrl?: string | null
   address?: string | null
   mapEmbedUrl?: string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -494,6 +511,7 @@ export type SiteSettingUpdateManyMutationInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   responseTimeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mapEmbedUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -514,6 +532,7 @@ export type SiteSettingUncheckedUpdateManyInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   responseTimeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyProfileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mapEmbedUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessHours?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -534,6 +553,7 @@ export type SiteSettingCountOrderByAggregateInput = {
   whatsappNumber?: Prisma.SortOrder
   whatsappMessage?: Prisma.SortOrder
   responseTimeText?: Prisma.SortOrder
+  companyProfileUrl?: Prisma.SortOrder
   address?: Prisma.SortOrder
   mapEmbedUrl?: Prisma.SortOrder
   businessHours?: Prisma.SortOrder
@@ -557,6 +577,7 @@ export type SiteSettingMaxOrderByAggregateInput = {
   whatsappNumber?: Prisma.SortOrder
   whatsappMessage?: Prisma.SortOrder
   responseTimeText?: Prisma.SortOrder
+  companyProfileUrl?: Prisma.SortOrder
   address?: Prisma.SortOrder
   mapEmbedUrl?: Prisma.SortOrder
   foundedYear?: Prisma.SortOrder
@@ -572,6 +593,7 @@ export type SiteSettingMinOrderByAggregateInput = {
   whatsappNumber?: Prisma.SortOrder
   whatsappMessage?: Prisma.SortOrder
   responseTimeText?: Prisma.SortOrder
+  companyProfileUrl?: Prisma.SortOrder
   address?: Prisma.SortOrder
   mapEmbedUrl?: Prisma.SortOrder
   foundedYear?: Prisma.SortOrder
@@ -612,6 +634,7 @@ export type SiteSettingSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   whatsappNumber?: boolean
   whatsappMessage?: boolean
   responseTimeText?: boolean
+  companyProfileUrl?: boolean
   address?: boolean
   mapEmbedUrl?: boolean
   businessHours?: boolean
@@ -632,6 +655,7 @@ export type SiteSettingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   whatsappNumber?: boolean
   whatsappMessage?: boolean
   responseTimeText?: boolean
+  companyProfileUrl?: boolean
   address?: boolean
   mapEmbedUrl?: boolean
   businessHours?: boolean
@@ -652,6 +676,7 @@ export type SiteSettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   whatsappNumber?: boolean
   whatsappMessage?: boolean
   responseTimeText?: boolean
+  companyProfileUrl?: boolean
   address?: boolean
   mapEmbedUrl?: boolean
   businessHours?: boolean
@@ -672,6 +697,7 @@ export type SiteSettingSelectScalar = {
   whatsappNumber?: boolean
   whatsappMessage?: boolean
   responseTimeText?: boolean
+  companyProfileUrl?: boolean
   address?: boolean
   mapEmbedUrl?: boolean
   businessHours?: boolean
@@ -683,7 +709,7 @@ export type SiteSettingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SiteSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "businessName" | "tagline" | "phones" | "email" | "whatsappNumber" | "whatsappMessage" | "responseTimeText" | "address" | "mapEmbedUrl" | "businessHours" | "socials" | "credentials" | "notifyEmails" | "foundedYear" | "createdAt" | "updatedAt", ExtArgs["result"]["siteSetting"]>
+export type SiteSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "businessName" | "tagline" | "phones" | "email" | "whatsappNumber" | "whatsappMessage" | "responseTimeText" | "companyProfileUrl" | "address" | "mapEmbedUrl" | "businessHours" | "socials" | "credentials" | "notifyEmails" | "foundedYear" | "createdAt" | "updatedAt", ExtArgs["result"]["siteSetting"]>
 
 export type $SiteSettingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SiteSetting"
@@ -697,6 +723,7 @@ export type $SiteSettingPayload<ExtArgs extends runtime.Types.Extensions.Interna
     whatsappNumber: string | null
     whatsappMessage: string | null
     responseTimeText: string | null
+    companyProfileUrl: string | null
     address: string | null
     mapEmbedUrl: string | null
     businessHours: runtime.JsonValue | null
@@ -1137,6 +1164,7 @@ export interface SiteSettingFieldRefs {
   readonly whatsappNumber: Prisma.FieldRef<"SiteSetting", 'String'>
   readonly whatsappMessage: Prisma.FieldRef<"SiteSetting", 'String'>
   readonly responseTimeText: Prisma.FieldRef<"SiteSetting", 'String'>
+  readonly companyProfileUrl: Prisma.FieldRef<"SiteSetting", 'String'>
   readonly address: Prisma.FieldRef<"SiteSetting", 'String'>
   readonly mapEmbedUrl: Prisma.FieldRef<"SiteSetting", 'String'>
   readonly businessHours: Prisma.FieldRef<"SiteSetting", 'Json'>

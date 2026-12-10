@@ -53,6 +53,7 @@ describe("Visual Design & Tokens Verification", () => {
     credentials: [],
     whatsappMessage: "Hello",
     responseTimeText: "Within 2 hours",
+    companyProfileUrl: "",
     mapEmbedUrl: "",
     businessHours: {
       monday: { closed: false, open: "09:00", close: "18:00" },

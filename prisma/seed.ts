@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { PrismaClient } from "../src/generated/prisma/client.ts";
 import type { Prisma } from "../src/generated/prisma/client.ts";
-import { PrismaNeon } from "@prisma/adapter-neon";
+import { createDatabaseClient } from "../src/lib/db/create-client.ts";
 import { hashPassword } from "better-auth/crypto";
 import { z } from "zod";
 import { assertPasswordPolicy } from "../src/lib/auth/password-policy.ts";
@@ -59,9 +58,8 @@ try {
 
 const databaseUrl = environment.DATABASE_URL;
 
-const prisma = new PrismaClient({
-  adapter: new PrismaNeon({ connectionString: databaseUrl }),
-});
+const database = createDatabaseClient({ databaseUrl, announceTarget: true });
+const prisma = database.client;
 let seedStage = "initialization";
 
 function setSeedStage(stage: string): void {
@@ -130,6 +128,10 @@ type ProjectSeed = {
   status: "COMPLETED" | "ONGOING";
   progressPct?: number;
   year?: number;
+  clientName: string;
+  locationText: string;
+  workGroup: "TURNKEY_PMC" | "REPAIR_RESTORATION";
+  periodLabel?: string;
 };
 
 const SERVICE_DESCRIPTION = "PLACEHOLDER — client to confirm";
@@ -407,6 +409,9 @@ const projects: ProjectSeed[] = [
     floorsText: "Ground + 5 upper floors",
     scopeText: "PMC & Turnkey",
     status: "COMPLETED" as const,
+    clientName: "Shree Mayuresh Enterprises, Kharkar Ali, Thane — Project Shree Shankar Villa",
+    locationText: "Kharkar Ali, Thane (W)",
+    workGroup: "TURNKEY_PMC",
   },
   {
     id: "seed-project-bhandup-strong-room",
@@ -421,6 +426,9 @@ const projects: ProjectSeed[] = [
     floorsText: "Ground + 5 upper floors",
     scopeText: "Turnkey + Restoration works",
     status: "COMPLETED" as const,
+    clientName: "Mr. Dhankumar Doshi, BTM Compound, L.B.S. Road, Bhandup, Mumbai",
+    locationText: "Bhandup, Mumbai",
+    workGroup: "TURNKEY_PMC",
   },
   {
     id: "seed-project-kharkar-ali-17000",
@@ -435,6 +443,9 @@ const projects: ProjectSeed[] = [
     scopeText: "PMC & Turnkey",
     status: "ONGOING" as const,
     progressPct: 90,
+    clientName: "Dr. Yogesh Mahajan, Project Nandigram Bldg., Kharkar Ali, Thane (W)",
+    locationText: "Kharkar Ali, Thane (W)",
+    workGroup: "TURNKEY_PMC",
   },
   {
     id: "seed-project-hariniwas-12-storey",
@@ -447,6 +458,10 @@ const projects: ProjectSeed[] = [
     serviceSlug: "structural-repairs-rehabilitation",
     floorsText: "Stilt + 12 storey building",
     status: "COMPLETED" as const,
+    clientName: "Shree Ganesh Darshan Tower A2 Bldg. CHSL, Hariniwas Circle, Thane (W)",
+    locationText: "Hariniwas Circle, Thane (W)",
+    workGroup: "REPAIR_RESTORATION",
+    periodLabel: "2023-24",
   },
   {
     id: "seed-project-hariniwas-9-storey",
@@ -459,6 +474,10 @@ const projects: ProjectSeed[] = [
     serviceSlug: "structural-repairs-rehabilitation",
     floorsText: "Stilt + 9 storey building",
     status: "COMPLETED" as const,
+    clientName: "Siddhi Tower CHSL, Bhakti Mandir Road, Hariniwas, Thane (W)",
+    locationText: "Hariniwas, Thane (W)",
+    workGroup: "REPAIR_RESTORATION",
+    periodLabel: "2024-25",
   },
   {
     id: "seed-project-vishnunagar-audit",
@@ -469,7 +488,21 @@ const projects: ProjectSeed[] = [
     serviceSlug: "structural-repairs-rehabilitation",
     status: "COMPLETED" as const,
     year: 2026,
+    // TODO(client): confirm the source spelling “Ratndeep” before publishing client names.
+    clientName: "Ratndeep CHSL, near Ghantali Mandir, Vishnunagar, Thane (W)",
+    locationText: "Vishnunagar, Thane (W)",
+    workGroup: "REPAIR_RESTORATION",
+    periodLabel: "2026",
   },
+] as const;
+
+const trackRecordEntries = [
+  { id: "seed-track-turnkey-kharkar-15000", workDescription: "Construction of Residential & Commercial Building area @ 15000 sqft at Thane (Gr.Fl. + 5th upper floor)", scopeOfWork: "PMC & TURNKEY PROJECT DEVELOPERS", clientName: "Shree Mayuresh Enterprises, Kharkar Ali, Thane. Project Shree Shankar Villa", status: "COMPLETED" as const, statusDetails: "", workGroup: "TURNKEY_PMC" as const },
+  { id: "seed-track-turnkey-bhandup-25000", workDescription: "Construction of Commercial Building / Strong room construction / strengthening to old building area @ 25000 sqft at Bhandup, Mumbai (Gr.Fl. + 5th upper floor)", scopeOfWork: "TURNKEY PROJECT DEVELOPERS & RESTORATION WORKS", clientName: "Mr. Dhankumar Doshi, BTM Compound, L.B.S. Road, Bhandup, Mumbai", status: "COMPLETED" as const, statusDetails: "", workGroup: "TURNKEY_PMC" as const },
+  { id: "seed-track-turnkey-kharkar-17000", workDescription: "Construction of Residential Building area @ 17000 sqft at Thane (STILT + 7th upper floor)", scopeOfWork: "PMC & TURNKEY PROJECT DEVELOPERS", clientName: "Dr. Yogesh Mahajan, Project Nandigram Bldg., Kharkar Ali, Thane (W)", status: "ONGOING" as const, statusDetails: "90% completed", workGroup: "TURNKEY_PMC" as const },
+  { id: "seed-track-repair-hariniwas-12", workDescription: "Repair Survey / Audit & Execution of Repairs as Repair Consultant — Stilt + 12 storey building", scopeOfWork: "PMC & Repair Consultant and Restoration Engineers", clientName: "Shree Ganesh Darshan Tower A2 Bldg. CHSL, Hariniwas Circle, Thane (W)", status: "COMPLETED" as const, statusDetails: "Year 2023-24", workGroup: "REPAIR_RESTORATION" as const },
+  { id: "seed-track-repair-hariniwas-9", workDescription: "Repair Survey / Audit & Execution of Repairs as Repair Consultant — Stilt + 9 storey building", scopeOfWork: "PMC & Repair Consultant and Restoration Engineers", clientName: "Siddhi Tower CHSL, Bhakti Mandir Road, Hariniwas, Thane (W)", status: "COMPLETED" as const, statusDetails: "Year 2024-25", workGroup: "REPAIR_RESTORATION" as const },
+  { id: "seed-track-repair-vishnunagar-audit", workDescription: "Repair Survey and Repair Audit", scopeOfWork: "PMC & Repair Consultant and Restoration Engineers", clientName: "Ratndeep CHSL, near Ghantali Mandir, Vishnunagar, Thane (W)", status: "COMPLETED" as const, statusDetails: "Year 2026", workGroup: "REPAIR_RESTORATION" as const },
 ] as const;
 
 const faqs: FaqSeed[] = [
@@ -767,6 +800,17 @@ const pageSections = [
       ],
     },
   },
+  {
+    id: "seed-section-track-record",
+    pageKey: "trackRecord",
+    sectionKey: "trackRecord",
+    content: {
+      heading: "Selected works across Thane and Mumbai",
+      intro: "Explore construction, project management, repair survey and restoration work recorded by Vakratund Construction.",
+      partialListNote: "Partial list of our latest works",
+      ctaText: "Request Site Inspection",
+    },
+  },
 ] satisfies Array<{
   id: string;
   pageKey: string;
@@ -798,6 +842,12 @@ const pageSeo = [
     title: "Projects",
     description:
       "Selected construction, turnkey, repair survey and rehabilitation projects.",
+  },
+  {
+    path: "/track-record",
+    title: "Track Record | Vakratund Construction",
+    description:
+      "Selected PMC, turnkey construction, repair survey and restoration works across Thane and Mumbai.",
   },
   {
     path: "/gallery",
@@ -1069,6 +1119,24 @@ async function main() {
     const serviceId = serviceIds.get(project.serviceSlug);
     if (!serviceId)
       throw new Error(`Missing service for project ${project.slug}`);
+    // TODO(client): confirm “Kharkar Ali” versus the PDF’s “Kharakar Ali” spelling.
+    const trackRecordData = {
+      slug: project.slug,
+      title: project.title,
+      summary: project.summary,
+      description: project.description,
+      serviceId,
+      areaSqft: project.areaSqft,
+      floorsText: project.floorsText,
+      scopeText: project.scopeText,
+      status: project.status,
+      progressPct: project.progressPct,
+      year: project.year,
+      clientName: project.clientName,
+      locationText: project.locationText,
+      workGroup: project.workGroup,
+      periodLabel: project.periodLabel,
+    } satisfies Prisma.ProjectUncheckedCreateInput;
     await prisma.project.upsert({
       where: { slug: project.slug },
       create: {
@@ -1083,12 +1151,26 @@ async function main() {
         progressPct: project.progressPct,
         year: project.year,
         serviceId,
+        clientName: project.clientName,
+        locationText: project.locationText,
+        workGroup: project.workGroup,
+        periodLabel: project.periodLabel,
         publishStatus: "DRAFT",
         showClientName: false,
         isFeatured: false,
         sortOrder: projects.indexOf(project),
       },
-      update: {},
+      update: trackRecordData,
+    });
+  }
+
+  setSeedStage("Track Record entries");
+  for (const entry of trackRecordEntries) {
+    const sortOrder = trackRecordEntries.indexOf(entry);
+    await prisma.trackRecordEntry.upsert({
+      where: { id: entry.id },
+      create: { ...entry, sortOrder, showClientName: false, isPublished: false },
+      update: { ...entry, sortOrder },
     });
   }
 
@@ -1321,4 +1403,4 @@ main()
     else console.error(`Seed failed during ${seedStage}: unexpected error${code}.`);
     process.exitCode = 1;
   })
-  .finally(async () => prisma.$disconnect());
+  .finally(async () => database.close());

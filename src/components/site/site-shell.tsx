@@ -9,11 +9,13 @@ import { AnalyticsConsent } from "./analytics-consent";
 import { AttributionCapture } from "./attribution-capture";
 import { SiteFooterReference as SiteFooter } from "./site-footer-reference";
 import { SiteHeader } from "./site-header";
+import { DatabaseStatusBanner } from "./database-status-banner";
 
 export async function SiteShell({ children, settings: providedSettings, services: providedServices, overlayHeader = false }: { children: ReactNode; settings?: ResolvedSiteSettings; services?: Awaited<ReturnType<typeof getPublishedServices>>; overlayHeader?: boolean }) {
+  let databaseUnavailable = false;
   const [settings, services] = await Promise.all([
-    providedSettings ? Promise.resolve(providedSettings) : getPublicSettings().then(resolveSiteSettings).catch(() => resolveSiteSettings(null)),
-    providedServices ? Promise.resolve(providedServices) : getPublishedServices().catch(() => []),
+    providedSettings ? Promise.resolve(providedSettings) : getPublicSettings().then(resolveSiteSettings).catch(() => { databaseUnavailable = true; return resolveSiteSettings(null); }),
+    providedServices ? Promise.resolve(providedServices) : getPublishedServices().catch(() => { databaseUnavailable = true; return []; }),
   ]);
 
   return (
@@ -27,6 +29,7 @@ export async function SiteShell({ children, settings: providedSettings, services
       <main id="main-content" tabIndex={-1} className={overlayHeader ? "site-home-main site-page-load min-h-screen pb-20 md:pb-0" : "site-page-load min-h-screen pt-20 pb-20 md:pb-0"}>{children}</main>
       <SiteFooter settings={settings} services={services} />
       <GlobalCtas settings={settings} />
+      {databaseUnavailable && process.env.NODE_ENV === "development" ? <DatabaseStatusBanner category="database_transport" /> : null}
     </div>
   );
 }

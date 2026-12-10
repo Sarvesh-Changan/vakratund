@@ -7,6 +7,7 @@ const homeSlideAggregate = vi.hoisted(() => vi.fn());
 const homeSlideCreate = vi.hoisted(() => vi.fn());
 const mediaAssetCreate = vi.hoisted(() => vi.fn());
 const disconnect = vi.hoisted(() => vi.fn());
+const createDatabaseClient = vi.hoisted(() => vi.fn());
 
 vi.mock("../src/generated/prisma/client.js", () => {
   return {
@@ -24,6 +25,10 @@ vi.mock("../src/generated/prisma/client.js", () => {
   };
 });
 
+vi.mock("../src/lib/db/create-client.ts", () => ({
+  createDatabaseClient,
+}));
+
 import { runHomeSliderSeed } from "./seed-home-slider";
 
 type SeedEntry = {
@@ -39,6 +44,14 @@ type SeedEntry = {
 describe("seed-home-slider script & data validation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    process.env.DATABASE_URL = "postgresql://test:test@localhost:5432/test";
+    createDatabaseClient.mockReturnValue({
+      client: {
+        homeSlide: { findMany: homeSlideFindMany, aggregate: homeSlideAggregate, create: homeSlideCreate },
+        mediaAsset: { create: mediaAssetCreate },
+      },
+      close: disconnect,
+    });
   });
 
   describe("data/home-slider-seed.json", () => {
@@ -53,7 +66,7 @@ describe("seed-home-slider script & data validation", () => {
         expect(entry.sourceName).toBe("Unsplash");
         expect(entry.sourceUrl).toMatch(/^https:\/\/unsplash\.com\/photos\//);
         expect(entry.downloadUrl).toMatch(/^https:\/\/images\.unsplash\.com\//);
-        expect(entry.license).toBe("Unsplash License (free commercial use)");
+        expect(entry.license.toLowerCase()).toBe("unsplash license (free commercial use)");
         expect(entry.photographer.trim().length).toBeGreaterThan(0);
         expect(entry.alt.trim().length).toBeGreaterThan(10);
       }

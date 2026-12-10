@@ -2,6 +2,8 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
+import { logPublicCacheFailure, logPublicQueryFailure } from "@/server/queries/data-source-errors";
 
 export type PublicHomeSlide = {
   id: string;
@@ -45,13 +47,24 @@ async function readActiveHomeSlides(): Promise<PublicHomeSlide[]> {
 
     return slides;
   } catch (error) {
+    logPublicQueryFailure("readActiveHomeSlides", { activeOnly: true }, error);
     if (process.env.NEXT_PHASE === "phase-production-build") return [];
     throw error;
   }
 }
 
-export const getActiveHomeSlides = unstable_cache(readActiveHomeSlides, ["active-home-slides"], {
+const getCachedActiveHomeSlides = unstable_cache(() => retryRead(readActiveHomeSlides), ["active-home-slides"], {
   tags: ["homeSlider"],
   revalidate: 3600,
 });
+
+export async function getActiveHomeSlides(): Promise<PublicHomeSlide[]> {
+  if (process.env.NEXT_PHASE === "phase-production-build") return readActiveHomeSlides();
+  try {
+    return await getCachedActiveHomeSlides();
+  } catch (error) {
+    logPublicCacheFailure("getActiveHomeSlides", { cacheKey: "active-home-slides" }, error);
+    throw error;
+  }
+}
 

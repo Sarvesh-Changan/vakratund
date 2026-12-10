@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { PrismaClient } from "../src/generated/prisma/client.ts";
-import { PrismaNeon } from "@prisma/adapter-neon";
 import { hashPassword } from "better-auth/crypto";
+import { createDatabaseClient } from "../src/lib/db/create-client.ts";
+import { assertDestructiveDatabaseTarget } from "../src/lib/db/safety.ts";
 import { assertPasswordPolicy } from "../src/lib/auth/password-policy.ts";
 import {
   loadStandaloneEnv,
@@ -35,15 +35,15 @@ try {
 
   assertPasswordPolicy(password);
 
-  const databaseUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
+  const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
-    console.error("Error: DATABASE_URL or DIRECT_URL is missing.");
+    console.error("Error: DATABASE_URL is missing.");
     process.exit(1);
   }
+  assertDestructiveDatabaseTarget(databaseUrl, process.argv.includes("--confirm-remote"));
 
-  const prisma = new PrismaClient({
-    adapter: new PrismaNeon({ connectionString: databaseUrl }),
-  });
+  const database = createDatabaseClient({ databaseUrl, announceTarget: true });
+  const prisma = database.client;
 
   try {
     let user = oldEmail
@@ -123,7 +123,7 @@ try {
       `- Must Change Password on first sign-in: ${forceChange ? "Yes" : "No"}`,
     );
   } finally {
-    await prisma.$disconnect();
+    await database.close();
   }
 } catch (error) {
   if (error instanceof Error) console.error(`Error: ${error.message}`);

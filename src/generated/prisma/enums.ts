@@ -36,6 +36,15 @@ export const ProjectStatus = {
 export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
 
 
+export const ProjectWorkGroup = {
+  TURNKEY_PMC: 'TURNKEY_PMC',
+  REPAIR_RESTORATION: 'REPAIR_RESTORATION',
+  OTHER: 'OTHER'
+} as const
+
+export type ProjectWorkGroup = (typeof ProjectWorkGroup)[keyof typeof ProjectWorkGroup]
+
+
 export const LeadStatus = {
   NEW: 'NEW',
   CONTACTED: 'CONTACTED',

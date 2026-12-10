@@ -23,8 +23,8 @@ describe("getActiveHomeSlides public query", () => {
 
   it("queries only active slides ordered by sortOrder ascending", async () => {
     const mockSlides = [
-      { id: "s-1", sortOrder: 0, isActive: true, media: { publicId: "vakratund/home/img1" } },
-      { id: "s-2", sortOrder: 1, isActive: true, media: { publicId: "vakratund/home/img2" } },
+      { id: "s-1", alt: "First slide", title: null, caption: null, linkUrl: null, sortOrder: 0, media: { url: "https://example.com/1.jpg", alt: "First slide", width: 1200, height: 800, format: "jpg" } },
+      { id: "s-2", alt: "Second slide", title: null, caption: null, linkUrl: null, sortOrder: 1, media: { url: "https://example.com/2.jpg", alt: "Second slide", width: 1200, height: 800, format: "jpg" } },
     ];
     homeSlideFindMany.mockResolvedValue(mockSlides);
 
@@ -33,13 +33,20 @@ describe("getActiveHomeSlides public query", () => {
     expect(homeSlideFindMany).toHaveBeenCalledWith({
       where: { isActive: true },
       orderBy: { sortOrder: "asc" },
-      include: {
+      select: {
+        id: true,
+        alt: true,
+        title: true,
+        caption: true,
+        linkUrl: true,
+        sortOrder: true,
         media: {
           select: {
-            publicId: true,
-            altText: true,
+            url: true,
+            alt: true,
             width: true,
             height: true,
+            format: true,
           },
         },
       },

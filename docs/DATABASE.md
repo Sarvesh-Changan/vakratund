@@ -211,6 +211,10 @@ model Project {
   floorsText    String?                   // e.g. "Gr. Floor + 5 upper floors"
   scopeText     String?                   // e.g. "PMC & Turnkey"
   year          Int?
+  workGroup     ProjectWorkGroup @default(OTHER)
+  periodLabel   String?                   // optional portfolio context
+  showOnTrackRecord Boolean @default(false) // legacy; Track Record now uses TrackRecordEntry
+  trackRecordOrder Int @default(0)          // legacy; Track Record now uses TrackRecordEntry
   status        ProjectStatus @default(COMPLETED)
   progressPct   Int?                      // for ONGOING
   isFeatured    Boolean       @default(false)
@@ -226,6 +230,26 @@ model Project {
   testimonials  Testimonial[]
   @@index([publishStatus, isFeatured, sortOrder])
   @@index([serviceId])
+  @@index([showOnTrackRecord, workGroup, trackRecordOrder])
+}
+
+enum ProjectWorkGroup { TURNKEY_PMC REPAIR_RESTORATION OTHER }
+
+model TrackRecordEntry {
+  id                 String           @id @default(cuid())
+  workDescription    String
+  scopeOfWork        String
+  clientName         String?
+  showClientName     Boolean          @default(false) // publish only with client permission
+  status             ProjectStatus    @default(COMPLETED)
+  statusDetails      String?          // e.g. "Year 2024-25" or "90% completed"
+  workGroup          ProjectWorkGroup @default(OTHER)
+  sortOrder          Int              @default(0)
+  isPublished        Boolean          @default(false)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  @@index([isPublished, workGroup, sortOrder])
+  @@index([status])
 }
 
 model ProjectMedia {
@@ -339,8 +363,8 @@ model TeamMember {
 
 model PageSection {
   id        String   @id @default(cuid())
-  pageKey   String                      // "home", "about"
-  sectionKey String                     // home: hero, showcase, services, projects, why, process, specialty, faq, estimator, cta; about: story, mission, journey, expertise, credentials
+  pageKey   String                      // "home", "about", "trackRecord"
+  sectionKey String                     // home/about sections plus trackRecord:trackRecord
   content   Json                        // validated by per-section Zod schema
   sortOrder Int      @default(0)
   isVisible Boolean  @default(true)
@@ -369,6 +393,8 @@ model SiteSetting {                      // singleton row id = "singleton"
   email          String?
   whatsappNumber String?
   whatsappMessage String?
+  responseTimeText String?
+  companyProfileUrl String?          // optional HTTPS profile PDF or landing page
   address        String?
   mapEmbedUrl    String?
   businessHours  Json?

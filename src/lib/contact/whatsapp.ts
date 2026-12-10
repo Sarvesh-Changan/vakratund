@@ -31,6 +31,12 @@ export function buildWhatsAppHref(
   const messageParts = [
     cleanText(settings.whatsappMessage, 300) || fallbackMessage,
   ].filter((part): part is string => Boolean(part));
+  const pageTitle = cleanText(context.pageTitle, 120);
+  const projectName = cleanText(context.projectName, 120);
+  const estimateReference = cleanText(context.estimateReference, 80);
+  if (pageTitle) messageParts.push(`Page: ${pageTitle}`);
+  if (projectName) messageParts.push(`Project: ${projectName}`);
+  if (estimateReference) messageParts.push(`Estimate reference: ${estimateReference}`);
 
   return `https://wa.me/${number}?text=${encodeURIComponent(messageParts.join("\n"))}`;
 }

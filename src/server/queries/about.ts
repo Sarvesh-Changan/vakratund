@@ -8,6 +8,7 @@ import { getVisibleTeamMembers, type PublishedTeamMember } from "@/server/querie
 import { getPublishedTestimonials, type PublishedTestimonial } from "@/server/queries/testimonials";
 import { getPublishedServices } from "@/server/queries/services";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type AboutSection = {
   title: string;
@@ -264,7 +265,7 @@ async function readAboutPageData(): Promise<AboutPageData> {
   };
 }
 
-export const getAboutPageData = unstable_cache(readAboutPageData, ["about-page"], {
+export const getAboutPageData = unstable_cache(() => retryRead(readAboutPageData), ["about-page"], {
   tags: ["pages", "settings", "team", "testimonials", "services", "gallery"],
   revalidate: 3600,
 });

@@ -1,6 +1,6 @@
-import { PrismaClient } from "../src/generated/prisma/client.ts";
-import { PrismaNeon } from "@prisma/adapter-neon";
 import { loadStandaloneEnv, validateStandaloneEnvironment } from "../src/lib/standalone-env.ts";
+import { createDatabaseClient } from "../src/lib/db/create-client.ts";
+import { assertDestructiveDatabaseTarget } from "../src/lib/db/safety.ts";
 import { calculateEstimate } from "../src/server/estimator/calculate.ts";
 import type { Answers, EstimatorConfig, Field, Option, Rule } from "../src/server/estimator/types.ts";
 
@@ -8,7 +8,9 @@ const apply = process.argv.includes("--apply");
 const loaded = loadStandaloneEnv();
 const parsed = validateStandaloneEnvironment(loaded.environment);
 if (!parsed.success || !parsed.data.DATABASE_URL) throw new Error("DATABASE_URL is required.");
-const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString: parsed.data.DATABASE_URL }) });
+if (apply) assertDestructiveDatabaseTarget(parsed.data.DATABASE_URL, process.argv.includes("--confirm-remote"));
+const database = createDatabaseClient({ databaseUrl: parsed.data.DATABASE_URL, announceTarget: true });
+const prisma = database.client;
 function simplify(value: unknown): unknown {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
   const condition = value as Record<string, unknown>;
@@ -65,4 +67,4 @@ try {
   if (!changes) console.log("No safe normalization changes found; configuration is already normalized.");
   else if (!apply) console.log("Dry run complete. No database changes were made. Re-run with --apply to write after backup.");
   else console.log(`Normalization applied to ${changes} service(s). Quote snapshots were not changed.`);
-} finally { await prisma.$disconnect(); }
+} finally { await database.close(); }

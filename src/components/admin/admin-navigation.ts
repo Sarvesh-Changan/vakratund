@@ -8,6 +8,7 @@ export const ADMIN_NAVIGATION: readonly AdminNavigationItem[] = [
   { label: "Quotes", href: "/admin/quotes", permissions: ["leads:read"] },
   { label: "Estimator", href: "/admin/estimator", permissions: ["estimator:write"] },
   { label: "Projects", href: "/admin/projects", permissions: ["content:write"] },
+  { label: "Track Record", href: "/admin/track-record", permissions: ["content:write"] },
   { label: "Services", href: "/admin/services", permissions: ["content:write"] },
   { label: "Testimonials", href: "/admin/testimonials", permissions: ["content:write"] },
   { label: "FAQs", href: "/admin/faqs", permissions: ["content:write"] },

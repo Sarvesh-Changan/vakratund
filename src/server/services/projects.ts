@@ -3,7 +3,7 @@ import "server-only";
 import type { MediaKind, Prisma, ProjectStatus, PublishStatus } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/client";
 import { slugify } from "@/lib/utils";
-import type { CreateProjectInput, ReorderProjectsInput, TogglePublishProjectInput, UpdateProjectInput } from "@/lib/validation/projects";
+import type { BulkTrackRecordInput, CreateProjectInput, ReorderProjectsInput, TogglePublishProjectInput, UpdateProjectInput } from "@/lib/validation/projects";
 import { logActivity } from "@/server/services/activity";
 
 export type ProjectMediaView = {
@@ -31,6 +31,10 @@ export type ProjectView = {
   floorsText: string | null;
   scopeText: string | null;
   year: number | null;
+  workGroup: "TURNKEY_PMC" | "REPAIR_RESTORATION" | "OTHER";
+  periodLabel: string | null;
+  showOnTrackRecord: boolean;
+  trackRecordOrder: number;
   status: ProjectStatus;
   progressPct: number | null;
   isFeatured: boolean;
@@ -98,6 +102,10 @@ const projectSelect = {
   floorsText: true,
   scopeText: true,
   year: true,
+  workGroup: true,
+  periodLabel: true,
+  showOnTrackRecord: true,
+  trackRecordOrder: true,
   status: true,
   progressPct: true,
   isFeatured: true,
@@ -148,6 +156,10 @@ function projectData(input: CreateProjectInput | UpdateProjectInput, slug: strin
     floorsText: nullableString(input.floorsText),
     scopeText: nullableString(input.scopeText),
     year: input.year,
+    workGroup: input.workGroup,
+    periodLabel: nullableString(input.periodLabel),
+    showOnTrackRecord: input.showOnTrackRecord,
+    trackRecordOrder: input.trackRecordOrder,
     status: input.status,
     progressPct: input.progressPct,
     isFeatured: input.isFeatured,
@@ -286,5 +298,20 @@ export async function togglePublishProject(input: TogglePublishProjectInput, use
   if (!record) throw new ProjectNotFoundError();
   await logActivity({ userId, action: "project.togglePublish", entityType: "Project", entityId: record.id, summary: `${input.published ? "Published" : "Unpublished"} project ${record.title}`, diff: { publishStatus: record.publishStatus } });
   return record;
+}
+
+/** Applies a validated bulk Track Record action and records a privacy-safe audit event. */
+export async function bulkUpdateTrackRecord(input: BulkTrackRecordInput, userId: string): Promise<void> {
+  const data = input.action === "SHOW" ? { showOnTrackRecord: true }
+    : input.action === "HIDE" ? { showOnTrackRecord: false }
+    : { showClientName: true };
+  await prisma.project.updateMany({ where: { id: { in: input.ids } }, data });
+  await logActivity({
+    userId,
+    action: `project.trackRecord.bulk.${input.action.toLowerCase()}`,
+    entityType: "Project",
+    summary: input.action === "SHOW_CLIENT_NAMES" ? "Enabled client names for selected projects after permission confirmation" : `${input.action === "SHOW" ? "Showed" : "Hid"} selected projects on Track Record`,
+    diff: { count: input.ids.length, action: input.action },
+  });
 }
 

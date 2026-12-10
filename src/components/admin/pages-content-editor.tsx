@@ -12,6 +12,7 @@ type Section = { pageKey: string; sectionKey: string; content: unknown; isVisibl
 const sections = [
   { pageKey: "home", sectionKey: "hero" },
   { pageKey: "home", sectionKey: "showcase" },
+  { pageKey: "home", sectionKey: "capabilities" },
   { pageKey: "home", sectionKey: "services" },
   { pageKey: "home", sectionKey: "projects" },
   { pageKey: "home", sectionKey: "why" },
@@ -25,11 +26,13 @@ const sections = [
   { pageKey: "about", sectionKey: "expertise" },
   { pageKey: "about", sectionKey: "credentials" },
   { pageKey: "about", sectionKey: "journey" },
+  { pageKey: "trackRecord", sectionKey: "trackRecord" },
 ] as const;
 
 const defaults: Record<string, Record<string, unknown>> = {
   "home:hero": { eyebrow: "", title: "", description: "", trustChips: ["MSME registered", "Insured workforce", "Since 2003"], primaryCta: "Get Free Quote", primaryHref: "/estimate", secondaryCta: "Call Now", secondaryHref: "", backgroundImageId: null },
   "home:showcase": { eyebrow: "", heading: "", speed: "normal", pauseOnHover: true },
+  "trackRecord:trackRecord": { ctaText: "Request Site Inspection" },
   "home:services": { eyebrow: "Services", title: "Our services", description: "", viewAllLabel: "View all services", serviceLinkLabel: "Explore service" },
   "home:projects": { eyebrow: "Featured work", title: "Selected projects", description: "", viewAllLabel: "View all projects" },
   "home:why": { eyebrow: "Leadership", title: "Why Vakratund", description: "", quote: "" },
@@ -57,6 +60,13 @@ const defaults: Record<string, Record<string, unknown>> = {
         title: "Working in tandem",
         description: "Working in tandem with consultants and clients while executing jobs of varying magnitude.",
       },
+    ],
+  },
+  "home:capabilities": {
+    items: [
+      { title: "Project Management Consultant", description: "Expert planning, oversight & execution for construction projects", logoMediaId: null, logoAlt: "" },
+      { title: "Repair & Restoration Engineers", description: "Structural repairs, restoration & rehabilitation solutions", logoMediaId: null, logoAlt: "" },
+      { title: "Turnkey Project Developers", description: "End-to-end project development from concept to completion", logoMediaId: null, logoAlt: "" },
     ],
   },
   "about:credentials": {
@@ -142,6 +152,7 @@ export function PagesContentEditor({ initial, assets = [], phoneHref = "/contact
             Pause on hover
           </label>
         </div> : null}
+        {row.pageKey === "trackRecord" ? <div className="grid gap-4 md:grid-cols-2"><TextField label="CTA text" value={String(content.ctaText ?? "")} onChange={(value) => update(index, { ctaText: value })} /></div> : null}
         {["services", "projects"].includes(row.sectionKey) ? <div className="grid gap-3 sm:grid-cols-2"><TextField label="Eyebrow" value={String(content.eyebrow ?? "")} onChange={(value) => update(index, { eyebrow: value })} /><TextField label="Section title" value={String(content.title ?? "")} onChange={(value) => update(index, { title: value })} /><TextField label="Description" value={String(content.description ?? "")} onChange={(value) => update(index, { description: value })} area /><TextField label="View all link label" value={String(content.viewAllLabel ?? "")} onChange={(value) => update(index, { viewAllLabel: value })} />{row.sectionKey === "services" ? <TextField label="Service card link label" value={String(content.serviceLinkLabel ?? "")} onChange={(value) => update(index, { serviceLinkLabel: value })} /> : null}</div> : null}
         {row.sectionKey === "why" ? <div className="grid gap-3"><TextField label="Eyebrow" value={String(content.eyebrow ?? "")} onChange={(value) => update(index, { eyebrow: value })} /><TextField label="Section title" value={String(content.title ?? "")} onChange={(value) => update(index, { title: value })} /><TextField label="Supporting copy" value={String(content.description ?? "")} onChange={(value) => update(index, { description: value })} area /><TextField label="Approved proprietor quote (optional)" value={String(content.quote ?? "")} onChange={(value) => update(index, { quote: value })} area hint="Leave empty until the proprietor approves an exact quote. Do not draft one here." /></div> : null}
         {row.sectionKey === "process" ? <div className="grid gap-3"><TextField label="Eyebrow" value={String(content.eyebrow ?? "")} onChange={(value) => update(index, { eyebrow: value })} /><TextField label="Title" value={String(content.title ?? "")} onChange={(value) => update(index, { title: value })} /><TextField label="Steps (title:description per line)" value={steps.map((step) => `${step.title}:${step.description}`).join("\n")} onChange={(value) => update(index, { steps: value.split("\n").filter(Boolean).map((line) => { const parts = line.split(":"); return { title: (parts.shift() ?? "").trim(), description: parts.join(":").trim() }; }) })} area /></div> : null}
@@ -201,6 +212,48 @@ export function PagesContentEditor({ initial, assets = [], phoneHref = "/contact
                   />
                 </div>
               ))}
+            </div>
+          </div>
+        ) : null}
+        {row.pageKey === "home" && row.sectionKey === "capabilities" ? (
+          <div className="space-y-4">
+            <p className="text-sm text-ink-muted">Edit the three Home page capability cards and upload an optional logo for each card. The built-in line icon is shown when no logo is uploaded.</p>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {((content.items as Array<{ title: string; description: string; logoMediaId?: string | null; logoAlt?: string }>) || []).map((item, itemIdx) => {
+                const logoAsset = item.logoMediaId ? assets.find((asset) => asset.id === item.logoMediaId) : null;
+                const items = (content.items as Array<{ title: string; description: string; logoMediaId?: string | null; logoAlt?: string }>) || [];
+                const updateItem = (patch: Partial<(typeof items)[number]>) => {
+                  const next = [...items];
+                  if (next[itemIdx]) next[itemIdx] = { ...next[itemIdx], ...patch };
+                  update(index, { items: next });
+                };
+                return (
+                  <div key={itemIdx} className="space-y-3 rounded-card border border-line bg-tint/50 p-4">
+                    <h3 className="font-semibold text-ink">Capability {itemIdx + 1}</h3>
+                    <TextField label="Title" value={item.title} onChange={(value) => updateItem({ title: value })} />
+                    <TextField label="Description" value={item.description} onChange={(value) => updateItem({ description: value })} area />
+                    <div className="rounded-control border border-line bg-white p-3">
+                      <p className="mb-2 text-sm font-semibold">Logo / icon image (optional)</p>
+                      {logoAsset ? (
+                        <div className="mb-3 flex items-center gap-3">
+                          <div className="relative size-16 overflow-hidden rounded-control border border-line bg-dark p-2">
+                            <CloudImage src={logoAsset.url} alt={item.logoAlt || logoAsset.alt} fill sizes="64px" className="object-contain" />
+                          </div>
+                          <button type="button" className="text-sm text-danger" onClick={() => updateItem({ logoMediaId: null, logoAlt: "" })}>Remove logo</button>
+                        </div>
+                      ) : <p className="mb-3 text-xs text-ink-muted">The built-in card icon is currently used.</p>}
+                      {item.logoMediaId ? <TextField label="Logo alt text" value={String(item.logoAlt ?? "")} onChange={(value) => updateItem({ logoAlt: value })} /> : null}
+                      <SectionUploader
+                        section="pages"
+                        previewAspect="square"
+                        title={logoAsset ? "Replace capability logo" : "Upload capability logo"}
+                        defaultAlt={() => `${item.title} logo`}
+                        onUploaded={(asset) => updateItem({ logoMediaId: asset.id, logoAlt: asset.alt })}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         ) : null}

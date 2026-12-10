@@ -10,6 +10,7 @@ export type ResolvedSiteSettings = {
   whatsappNumber: string;
   whatsappMessage: string;
   responseTimeText: string;
+  companyProfileUrl: string;
   address: string;
   mapEmbedUrl: string;
   businessHours: BusinessHours | null;
@@ -27,6 +28,7 @@ export const fallbackSiteSettings: ResolvedSiteSettings = {
   whatsappNumber: "+919821502956",
   whatsappMessage: "Hello Vakratund Construction, I would like to discuss a project.",
   responseTimeText: "Share your requirement and we will review the next useful step.",
+  companyProfileUrl: "",
   address: "Thane and Mumbai, Maharashtra",
   mapEmbedUrl: "",
   businessHours: null,
@@ -47,6 +49,7 @@ export function resolveSiteSettings(settings: PublicSiteSettings | null): Resolv
     whatsappNumber: settings?.whatsappNumber || settings?.phones[0] || fallbackSiteSettings.whatsappNumber,
     whatsappMessage: settings?.whatsappMessage || fallbackSiteSettings.whatsappMessage,
     responseTimeText: settings?.responseTimeText || fallbackSiteSettings.responseTimeText,
+    companyProfileUrl: settings?.companyProfileUrl || "",
     address: settings?.address || fallbackSiteSettings.address,
     mapEmbedUrl: settings?.mapEmbedUrl || fallbackSiteSettings.mapEmbedUrl,
     businessHours: settings?.businessHours ?? fallbackSiteSettings.businessHours,

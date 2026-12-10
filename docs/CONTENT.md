@@ -55,6 +55,8 @@ The firm has an excellent record in redevelopment of buildings and societies alo
 ## 6. Projects (partial list from PDF)
 > `showClientName` defaults to **false** until the client gives permission. Use neutral titles for public display until then.
 
+These six source records seed the separate text-only Track Record (`TrackRecordEntry`) and are not portfolio Projects. Track Record entries do not have image uploads; portfolio Projects and their media remain managed separately.
+
 ### A. PMC & Turnkey Project Developers
 | # | Description | Scope | Client / Location (private until approved) | Status |
 |---|---|---|---|---|

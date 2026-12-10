@@ -1,21 +1,20 @@
 import "server-only";
 
-import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "@/generated/prisma/client";
-
-const databaseUrl = process.env.DATABASE_URL;
-
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required to initialize Prisma.");
-}
+import { createDatabaseClient } from "@/lib/db/create-client";
+import type { PrismaClient } from "@/generated/prisma/client";
 
 const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: PrismaClient;
+  prismaClose?: () => Promise<void>;
 };
 
-const adapter = new PrismaNeon({ connectionString: databaseUrl });
-export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter });
+const resources = globalForPrisma.prisma
+  ? { client: globalForPrisma.prisma, close: globalForPrisma.prismaClose ?? (async () => undefined) }
+  : createDatabaseClient();
+export const prisma = resources.client;
+export const closeDatabase = resources.close;
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
+  globalForPrisma.prismaClose = closeDatabase;
 }

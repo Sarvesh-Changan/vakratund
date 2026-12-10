@@ -31,6 +31,10 @@ const projectFields = {
   floorsText: optionalPlainText(120),
   scopeText: optionalPlainText(300),
   year: optionalNumber(1900, 2200),
+  workGroup: z.enum(["TURNKEY_PMC", "REPAIR_RESTORATION", "OTHER"]),
+  periodLabel: optionalPlainText(40),
+  showOnTrackRecord: z.boolean(),
+  trackRecordOrder: z.number().int().min(0).max(100_000),
   status: z.enum([ProjectStatus.COMPLETED, ProjectStatus.ONGOING]),
   progressPct: optionalNumber(0, 100),
   isFeatured: z.boolean(),
@@ -61,10 +65,14 @@ export const updateProjectSchema = withProjectRules(z.object({ id: z.string().cu
 export const deleteProjectSchema = z.object({ id: z.string().cuid() }).strict();
 export const reorderProjectsSchema = z.object({ id: z.string().cuid(), direction: z.enum(["up", "down"]) }).strict();
 export const togglePublishProjectSchema = z.object({ id: z.string().cuid(), published: z.boolean() }).strict();
+export const bulkTrackRecordSchema = z.object({ ids: z.array(z.string().cuid()).min(1).max(100), action: z.enum(["SHOW", "HIDE", "SHOW_CLIENT_NAMES"]), permissionConfirmed: z.boolean().optional() }).strict().superRefine((value, context) => {
+  if (value.action === "SHOW_CLIENT_NAMES" && value.permissionConfirmed !== true) context.addIssue({ code: "custom", path: ["permissionConfirmed"], message: "Confirm client permission before showing names." });
+});
 
 export type CreateProjectInput = z.infer<typeof createProjectSchema>;
 export type UpdateProjectInput = z.infer<typeof updateProjectSchema>;
 export type ProjectMediaInput = z.infer<typeof projectMediaInputSchema>;
 export type ReorderProjectsInput = z.infer<typeof reorderProjectsSchema>;
 export type TogglePublishProjectInput = z.infer<typeof togglePublishProjectSchema>;
+export type BulkTrackRecordInput = z.infer<typeof bulkTrackRecordSchema>;
 

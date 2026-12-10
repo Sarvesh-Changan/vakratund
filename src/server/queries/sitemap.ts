@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 import { SEO_PATHS } from "@/lib/validation/seo";
 
 export type PublicSitemapEntry = { path: string; lastModified: Date };
@@ -27,4 +28,4 @@ async function readPublicSitemapEntries(): Promise<PublicSitemapEntry[]> {
   ];
 }
 
-export const getPublicSitemapEntries = unstable_cache(readPublicSitemapEntries, ["public-sitemap"], { tags: ["seo", "services", "projects"], revalidate: 3600 });
+export const getPublicSitemapEntries = unstable_cache(() => retryRead(readPublicSitemapEntries), ["public-sitemap"], { tags: ["seo", "services", "projects"], revalidate: 3600 });

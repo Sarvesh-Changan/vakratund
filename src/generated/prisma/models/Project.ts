@@ -29,6 +29,7 @@ export type AggregateProject = {
 export type ProjectAvgAggregateOutputType = {
   areaSqft: number | null
   year: number | null
+  trackRecordOrder: number | null
   progressPct: number | null
   sortOrder: number | null
 }
@@ -36,6 +37,7 @@ export type ProjectAvgAggregateOutputType = {
 export type ProjectSumAggregateOutputType = {
   areaSqft: number | null
   year: number | null
+  trackRecordOrder: number | null
   progressPct: number | null
   sortOrder: number | null
 }
@@ -54,6 +56,10 @@ export type ProjectMinAggregateOutputType = {
   floorsText: string | null
   scopeText: string | null
   year: number | null
+  workGroup: $Enums.ProjectWorkGroup | null
+  periodLabel: string | null
+  showOnTrackRecord: boolean | null
+  trackRecordOrder: number | null
   status: $Enums.ProjectStatus | null
   progressPct: number | null
   isFeatured: boolean | null
@@ -79,6 +85,10 @@ export type ProjectMaxAggregateOutputType = {
   floorsText: string | null
   scopeText: string | null
   year: number | null
+  workGroup: $Enums.ProjectWorkGroup | null
+  periodLabel: string | null
+  showOnTrackRecord: boolean | null
+  trackRecordOrder: number | null
   status: $Enums.ProjectStatus | null
   progressPct: number | null
   isFeatured: boolean | null
@@ -104,6 +114,10 @@ export type ProjectCountAggregateOutputType = {
   floorsText: number
   scopeText: number
   year: number
+  workGroup: number
+  periodLabel: number
+  showOnTrackRecord: number
+  trackRecordOrder: number
   status: number
   progressPct: number
   isFeatured: number
@@ -120,6 +134,7 @@ export type ProjectCountAggregateOutputType = {
 export type ProjectAvgAggregateInputType = {
   areaSqft?: true
   year?: true
+  trackRecordOrder?: true
   progressPct?: true
   sortOrder?: true
 }
@@ -127,6 +142,7 @@ export type ProjectAvgAggregateInputType = {
 export type ProjectSumAggregateInputType = {
   areaSqft?: true
   year?: true
+  trackRecordOrder?: true
   progressPct?: true
   sortOrder?: true
 }
@@ -145,6 +161,10 @@ export type ProjectMinAggregateInputType = {
   floorsText?: true
   scopeText?: true
   year?: true
+  workGroup?: true
+  periodLabel?: true
+  showOnTrackRecord?: true
+  trackRecordOrder?: true
   status?: true
   progressPct?: true
   isFeatured?: true
@@ -170,6 +190,10 @@ export type ProjectMaxAggregateInputType = {
   floorsText?: true
   scopeText?: true
   year?: true
+  workGroup?: true
+  periodLabel?: true
+  showOnTrackRecord?: true
+  trackRecordOrder?: true
   status?: true
   progressPct?: true
   isFeatured?: true
@@ -195,6 +219,10 @@ export type ProjectCountAggregateInputType = {
   floorsText?: true
   scopeText?: true
   year?: true
+  workGroup?: true
+  periodLabel?: true
+  showOnTrackRecord?: true
+  trackRecordOrder?: true
   status?: true
   progressPct?: true
   isFeatured?: true
@@ -307,6 +335,10 @@ export type ProjectGroupByOutputType = {
   floorsText: string | null
   scopeText: string | null
   year: number | null
+  workGroup: $Enums.ProjectWorkGroup
+  periodLabel: string | null
+  showOnTrackRecord: boolean
+  trackRecordOrder: number
   status: $Enums.ProjectStatus
   progressPct: number | null
   isFeatured: boolean
@@ -355,6 +387,10 @@ export type ProjectWhereInput = {
   floorsText?: Prisma.StringNullableFilter<"Project"> | string | null
   scopeText?: Prisma.StringNullableFilter<"Project"> | string | null
   year?: Prisma.IntNullableFilter<"Project"> | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFilter<"Project"> | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.StringNullableFilter<"Project"> | string | null
+  showOnTrackRecord?: Prisma.BoolFilter<"Project"> | boolean
+  trackRecordOrder?: Prisma.IntFilter<"Project"> | number
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   progressPct?: Prisma.IntNullableFilter<"Project"> | number | null
   isFeatured?: Prisma.BoolFilter<"Project"> | boolean
@@ -383,6 +419,10 @@ export type ProjectOrderByWithRelationInput = {
   floorsText?: Prisma.SortOrderInput | Prisma.SortOrder
   scopeText?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrderInput | Prisma.SortOrder
+  workGroup?: Prisma.SortOrder
+  periodLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  showOnTrackRecord?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   status?: Prisma.SortOrder
   progressPct?: Prisma.SortOrderInput | Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
@@ -414,6 +454,10 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   floorsText?: Prisma.StringNullableFilter<"Project"> | string | null
   scopeText?: Prisma.StringNullableFilter<"Project"> | string | null
   year?: Prisma.IntNullableFilter<"Project"> | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFilter<"Project"> | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.StringNullableFilter<"Project"> | string | null
+  showOnTrackRecord?: Prisma.BoolFilter<"Project"> | boolean
+  trackRecordOrder?: Prisma.IntFilter<"Project"> | number
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   progressPct?: Prisma.IntNullableFilter<"Project"> | number | null
   isFeatured?: Prisma.BoolFilter<"Project"> | boolean
@@ -442,6 +486,10 @@ export type ProjectOrderByWithAggregationInput = {
   floorsText?: Prisma.SortOrderInput | Prisma.SortOrder
   scopeText?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrderInput | Prisma.SortOrder
+  workGroup?: Prisma.SortOrder
+  periodLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  showOnTrackRecord?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   status?: Prisma.SortOrder
   progressPct?: Prisma.SortOrderInput | Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
@@ -475,6 +523,10 @@ export type ProjectScalarWhereWithAggregatesInput = {
   floorsText?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   scopeText?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   year?: Prisma.IntNullableWithAggregatesFilter<"Project"> | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupWithAggregatesFilter<"Project"> | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  showOnTrackRecord?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
+  trackRecordOrder?: Prisma.IntWithAggregatesFilter<"Project"> | number
   status?: Prisma.EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
   progressPct?: Prisma.IntNullableWithAggregatesFilter<"Project"> | number | null
   isFeatured?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
@@ -499,6 +551,10 @@ export type ProjectCreateInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -527,6 +583,10 @@ export type ProjectUncheckedCreateInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -553,6 +613,10 @@ export type ProjectUpdateInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -581,6 +645,10 @@ export type ProjectUncheckedUpdateInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -608,6 +676,10 @@ export type ProjectCreateManyInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -632,6 +704,10 @@ export type ProjectUpdateManyMutationInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -657,6 +733,10 @@ export type ProjectUncheckedUpdateManyInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -692,6 +772,10 @@ export type ProjectCountOrderByAggregateInput = {
   floorsText?: Prisma.SortOrder
   scopeText?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  workGroup?: Prisma.SortOrder
+  periodLabel?: Prisma.SortOrder
+  showOnTrackRecord?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   status?: Prisma.SortOrder
   progressPct?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
@@ -706,6 +790,7 @@ export type ProjectCountOrderByAggregateInput = {
 export type ProjectAvgOrderByAggregateInput = {
   areaSqft?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   progressPct?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
@@ -724,6 +809,10 @@ export type ProjectMaxOrderByAggregateInput = {
   floorsText?: Prisma.SortOrder
   scopeText?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  workGroup?: Prisma.SortOrder
+  periodLabel?: Prisma.SortOrder
+  showOnTrackRecord?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   status?: Prisma.SortOrder
   progressPct?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
@@ -749,6 +838,10 @@ export type ProjectMinOrderByAggregateInput = {
   floorsText?: Prisma.SortOrder
   scopeText?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  workGroup?: Prisma.SortOrder
+  periodLabel?: Prisma.SortOrder
+  showOnTrackRecord?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   status?: Prisma.SortOrder
   progressPct?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
@@ -763,6 +856,7 @@ export type ProjectMinOrderByAggregateInput = {
 export type ProjectSumOrderByAggregateInput = {
   areaSqft?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  trackRecordOrder?: Prisma.SortOrder
   progressPct?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
@@ -819,6 +913,10 @@ export type ProjectUncheckedUpdateManyWithoutServiceNestedInput = {
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
+export type EnumProjectWorkGroupFieldUpdateOperationsInput = {
+  set?: $Enums.ProjectWorkGroup
+}
+
 export type EnumProjectStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProjectStatus
 }
@@ -866,6 +964,10 @@ export type ProjectCreateWithoutServiceInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -892,6 +994,10 @@ export type ProjectUncheckedCreateWithoutServiceInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -948,6 +1054,10 @@ export type ProjectScalarWhereInput = {
   floorsText?: Prisma.StringNullableFilter<"Project"> | string | null
   scopeText?: Prisma.StringNullableFilter<"Project"> | string | null
   year?: Prisma.IntNullableFilter<"Project"> | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFilter<"Project"> | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.StringNullableFilter<"Project"> | string | null
+  showOnTrackRecord?: Prisma.BoolFilter<"Project"> | boolean
+  trackRecordOrder?: Prisma.IntFilter<"Project"> | number
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   progressPct?: Prisma.IntNullableFilter<"Project"> | number | null
   isFeatured?: Prisma.BoolFilter<"Project"> | boolean
@@ -972,6 +1082,10 @@ export type ProjectCreateWithoutMediaInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -999,6 +1113,10 @@ export type ProjectUncheckedCreateWithoutMediaInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -1040,6 +1158,10 @@ export type ProjectUpdateWithoutMediaInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1067,6 +1189,10 @@ export type ProjectUncheckedUpdateWithoutMediaInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1092,6 +1218,10 @@ export type ProjectCreateWithoutTestimonialsInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -1119,6 +1249,10 @@ export type ProjectUncheckedCreateWithoutTestimonialsInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -1160,6 +1294,10 @@ export type ProjectUpdateWithoutTestimonialsInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1187,6 +1325,10 @@ export type ProjectUncheckedUpdateWithoutTestimonialsInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1212,6 +1354,10 @@ export type ProjectCreateManyServiceInput = {
   floorsText?: string | null
   scopeText?: string | null
   year?: number | null
+  workGroup?: $Enums.ProjectWorkGroup
+  periodLabel?: string | null
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: number
   status?: $Enums.ProjectStatus
   progressPct?: number | null
   isFeatured?: boolean
@@ -1236,6 +1382,10 @@ export type ProjectUpdateWithoutServiceInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1262,6 +1412,10 @@ export type ProjectUncheckedUpdateWithoutServiceInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1288,6 +1442,10 @@ export type ProjectUncheckedUpdateManyWithoutServiceInput = {
   floorsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workGroup?: Prisma.EnumProjectWorkGroupFieldUpdateOperationsInput | $Enums.ProjectWorkGroup
+  periodLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showOnTrackRecord?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackRecordOrder?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   progressPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1353,6 +1511,10 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   floorsText?: boolean
   scopeText?: boolean
   year?: boolean
+  workGroup?: boolean
+  periodLabel?: boolean
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: boolean
   status?: boolean
   progressPct?: boolean
   isFeatured?: boolean
@@ -1382,6 +1544,10 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   floorsText?: boolean
   scopeText?: boolean
   year?: boolean
+  workGroup?: boolean
+  periodLabel?: boolean
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: boolean
   status?: boolean
   progressPct?: boolean
   isFeatured?: boolean
@@ -1408,6 +1574,10 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   floorsText?: boolean
   scopeText?: boolean
   year?: boolean
+  workGroup?: boolean
+  periodLabel?: boolean
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: boolean
   status?: boolean
   progressPct?: boolean
   isFeatured?: boolean
@@ -1434,6 +1604,10 @@ export type ProjectSelectScalar = {
   floorsText?: boolean
   scopeText?: boolean
   year?: boolean
+  workGroup?: boolean
+  periodLabel?: boolean
+  showOnTrackRecord?: boolean
+  trackRecordOrder?: boolean
   status?: boolean
   progressPct?: boolean
   isFeatured?: boolean
@@ -1445,7 +1619,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "summary" | "description" | "serviceId" | "clientName" | "showClientName" | "locationText" | "areaSqft" | "floorsText" | "scopeText" | "year" | "status" | "progressPct" | "isFeatured" | "publishStatus" | "sortOrder" | "seoTitle" | "seoDesc" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "summary" | "description" | "serviceId" | "clientName" | "showClientName" | "locationText" | "areaSqft" | "floorsText" | "scopeText" | "year" | "workGroup" | "periodLabel" | "showOnTrackRecord" | "trackRecordOrder" | "status" | "progressPct" | "isFeatured" | "publishStatus" | "sortOrder" | "seoTitle" | "seoDesc" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   service?: boolean | Prisma.Project$serviceArgs<ExtArgs>
   media?: boolean | Prisma.Project$mediaArgs<ExtArgs>
@@ -1480,6 +1654,10 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     floorsText: string | null
     scopeText: string | null
     year: number | null
+    workGroup: $Enums.ProjectWorkGroup
+    periodLabel: string | null
+    showOnTrackRecord: boolean
+    trackRecordOrder: number
     status: $Enums.ProjectStatus
     progressPct: number | null
     isFeatured: boolean
@@ -1928,6 +2106,10 @@ export interface ProjectFieldRefs {
   readonly floorsText: Prisma.FieldRef<"Project", 'String'>
   readonly scopeText: Prisma.FieldRef<"Project", 'String'>
   readonly year: Prisma.FieldRef<"Project", 'Int'>
+  readonly workGroup: Prisma.FieldRef<"Project", 'ProjectWorkGroup'>
+  readonly periodLabel: Prisma.FieldRef<"Project", 'String'>
+  readonly showOnTrackRecord: Prisma.FieldRef<"Project", 'Boolean'>
+  readonly trackRecordOrder: Prisma.FieldRef<"Project", 'Int'>
   readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
   readonly progressPct: Prisma.FieldRef<"Project", 'Int'>
   readonly isFeatured: Prisma.FieldRef<"Project", 'Boolean'>

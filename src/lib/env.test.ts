@@ -2,13 +2,25 @@ import { randomBytes } from "node:crypto";
 
 import { describe, expect, it } from "vitest";
 
-import { MIN_SECRET_LENGTH, parseEnvironment } from "@/lib/env";
+import { MIN_SECRET_LENGTH, parseEnvironment, selectedDatabaseDriver } from "@/lib/env";
 
 function validSecrets(): { BETTER_AUTH_SECRET: string; IP_HASH_SECRET: string } {
   return { BETTER_AUTH_SECRET: randomBytes(32).toString("base64"), IP_HASH_SECRET: randomBytes(32).toString("base64") };
 }
 
 describe("environment secret validation", () => {
+  it("selects pg in development and neon in production unless explicitly overridden", () => {
+    expect(selectedDatabaseDriver({ NODE_ENV: "development" })).toBe("pg");
+    expect(selectedDatabaseDriver({ NODE_ENV: "production" })).toBe("neon");
+    expect(selectedDatabaseDriver({ NODE_ENV: "production", DB_DRIVER: "pg" })).toBe("pg");
+    expect(selectedDatabaseDriver({ NODE_ENV: "development", DB_DRIVER: "neon" })).toBe("neon");
+  });
+
+  it("rejects a local database URL in production", () => {
+    const result = parseEnvironment({ NODE_ENV: "production", DATABASE_URL: "postgres://user:pass@localhost:5432/db", DIRECT_URL: "postgres://user:pass@db.example.com:5432/db", ...validSecrets(), SMTP_HOST: "smtp.example.com", SMTP_PORT: "587", SMTP_SECURE: "false", SMTP_USER: "sender@example.com", SMTP_PASS: "pass", EMAIL_FROM: "sender@example.com", LEAD_NOTIFY_TO: "notify@example.com" });
+    expect(result.success).toBe(false);
+    if (!result.success) expect(result.error.issues.some((issue) => issue.path[0] === "DATABASE_URL")).toBe(true);
+  });
   it("rejects missing secrets in development", () => {
     const result = parseEnvironment({ NODE_ENV: "development" });
     expect(result.success).toBe(false);

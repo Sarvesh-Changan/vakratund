@@ -406,6 +406,7 @@ export const ModelName = {
   MediaAsset: 'MediaAsset',
   Service: 'Service',
   Project: 'Project',
+  TrackRecordEntry: 'TrackRecordEntry',
   ProjectMedia: 'ProjectMedia',
   GalleryCategory: 'GalleryCategory',
   GalleryYear: 'GalleryYear',
@@ -444,7 +445,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "activityLog" | "rateLimitBucket" | "mediaAsset" | "service" | "project" | "projectMedia" | "galleryCategory" | "galleryYear" | "galleryItem" | "testimonial" | "testimonialMedia" | "faq" | "teamMember" | "pageSection" | "pageSeo" | "siteSetting" | "lead" | "leadNote" | "leadStatusHistory" | "contactEvent" | "estimatorService" | "estimatorField" | "fieldOption" | "locationZone" | "pricingRule" | "quote" | "emailLog" | "homeSlide"
+    modelProps: "user" | "session" | "account" | "verification" | "activityLog" | "rateLimitBucket" | "mediaAsset" | "service" | "project" | "trackRecordEntry" | "projectMedia" | "galleryCategory" | "galleryYear" | "galleryItem" | "testimonial" | "testimonialMedia" | "faq" | "teamMember" | "pageSection" | "pageSeo" | "siteSetting" | "lead" | "leadNote" | "leadStatusHistory" | "contactEvent" | "estimatorService" | "estimatorField" | "fieldOption" | "locationZone" | "pricingRule" | "quote" | "emailLog" | "homeSlide"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1111,6 +1112,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProjectCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProjectCountAggregateOutputType> | number
+        }
+      }
+    }
+    TrackRecordEntry: {
+      payload: Prisma.$TrackRecordEntryPayload<ExtArgs>
+      fields: Prisma.TrackRecordEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrackRecordEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrackRecordEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.TrackRecordEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrackRecordEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>
+        }
+        findMany: {
+          args: Prisma.TrackRecordEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>[]
+        }
+        create: {
+          args: Prisma.TrackRecordEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>
+        }
+        createMany: {
+          args: Prisma.TrackRecordEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrackRecordEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.TrackRecordEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>
+        }
+        update: {
+          args: Prisma.TrackRecordEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrackRecordEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrackRecordEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrackRecordEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrackRecordEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackRecordEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.TrackRecordEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrackRecordEntry>
+        }
+        groupBy: {
+          args: Prisma.TrackRecordEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrackRecordEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrackRecordEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrackRecordEntryCountAggregateOutputType> | number
         }
       }
     }
@@ -3007,6 +3082,10 @@ export const ProjectScalarFieldEnum = {
   floorsText: 'floorsText',
   scopeText: 'scopeText',
   year: 'year',
+  workGroup: 'workGroup',
+  periodLabel: 'periodLabel',
+  showOnTrackRecord: 'showOnTrackRecord',
+  trackRecordOrder: 'trackRecordOrder',
   status: 'status',
   progressPct: 'progressPct',
   isFeatured: 'isFeatured',
@@ -3019,6 +3098,24 @@ export const ProjectScalarFieldEnum = {
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const TrackRecordEntryScalarFieldEnum = {
+  id: 'id',
+  workDescription: 'workDescription',
+  scopeOfWork: 'scopeOfWork',
+  clientName: 'clientName',
+  showClientName: 'showClientName',
+  status: 'status',
+  statusDetails: 'statusDetails',
+  workGroup: 'workGroup',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TrackRecordEntryScalarFieldEnum = (typeof TrackRecordEntryScalarFieldEnum)[keyof typeof TrackRecordEntryScalarFieldEnum]
 
 
 export const ProjectMediaScalarFieldEnum = {
@@ -3182,6 +3279,7 @@ export const SiteSettingScalarFieldEnum = {
   whatsappNumber: 'whatsappNumber',
   whatsappMessage: 'whatsappMessage',
   responseTimeText: 'responseTimeText',
+  companyProfileUrl: 'companyProfileUrl',
   address: 'address',
   mapEmbedUrl: 'mapEmbedUrl',
   businessHours: 'businessHours',
@@ -3580,6 +3678,20 @@ export type ListEnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'ProjectWorkGroup'
+ */
+export type EnumProjectWorkGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectWorkGroup'>
+    
+
+
+/**
+ * Reference to a field of type 'ProjectWorkGroup[]'
+ */
+export type ListEnumProjectWorkGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectWorkGroup[]'>
+    
+
+
+/**
  * Reference to a field of type 'ProjectStatus'
  */
 export type EnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus'>
@@ -3906,6 +4018,7 @@ export type GlobalOmitConfig = {
   mediaAsset?: Prisma.MediaAssetOmit
   service?: Prisma.ServiceOmit
   project?: Prisma.ProjectOmit
+  trackRecordEntry?: Prisma.TrackRecordEntryOmit
   projectMedia?: Prisma.ProjectMediaOmit
   galleryCategory?: Prisma.GalleryCategoryOmit
   galleryYear?: Prisma.GalleryYearOmit

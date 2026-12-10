@@ -3,8 +3,8 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { requirePermission } from "@/lib/auth/session";
-import { createProjectSchema, deleteProjectSchema, reorderProjectsSchema, togglePublishProjectSchema, updateProjectSchema } from "@/lib/validation/projects";
-import { createProject as createProjectRecord, deleteProject as deleteProjectRecord, getProject, ProjectNotFoundError, ProjectPublishValidationError, ProjectServiceNotFoundError, ProjectSlugConflictError, reorderProjects as reorderProjectRecords, togglePublishProject as togglePublishProjectRecord, updateProject as updateProjectRecord } from "@/server/services/projects";
+import { bulkTrackRecordSchema, createProjectSchema, deleteProjectSchema, reorderProjectsSchema, togglePublishProjectSchema, updateProjectSchema } from "@/lib/validation/projects";
+import { bulkUpdateTrackRecord as bulkUpdateTrackRecordRecords, createProject as createProjectRecord, deleteProject as deleteProjectRecord, getProject, ProjectNotFoundError, ProjectPublishValidationError, ProjectServiceNotFoundError, ProjectSlugConflictError, reorderProjects as reorderProjectRecords, togglePublishProject as togglePublishProjectRecord, updateProject as updateProjectRecord } from "@/server/services/projects";
 
 export type ProjectActionResult<T> =
   | { ok: true; data: T }
@@ -30,6 +30,21 @@ function revalidateProject(slugs: readonly (string | undefined)[]): void {
   }
   revalidatePath("/admin/projects");
   revalidatePath("/projects");
+  revalidatePath("/track-record");
+  updateTag("trackRecord");
+}
+
+export async function bulkUpdateTrackRecord(input: unknown): Promise<ProjectActionResult<{ updated: number }>> {
+  const session = await requirePermission("content:write");
+  const parsed = bulkTrackRecordSchema.safeParse(input);
+  if (!parsed.success) return validationError(parsed.error);
+  try {
+    await bulkUpdateTrackRecordRecords(parsed.data, session.user.id);
+    revalidateProject([]);
+    return { ok: true, data: { updated: parsed.data.ids.length } };
+  } catch {
+    return { ok: false, error: { code: "MUTATION_FAILED", message: "The selected projects could not be updated." } };
+  }
 }
 
 export async function createProject(input: unknown): Promise<ProjectActionResult<Awaited<ReturnType<typeof createProjectRecord>>>> {

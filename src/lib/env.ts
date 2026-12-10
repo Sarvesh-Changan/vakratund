@@ -14,6 +14,7 @@ const baseEnvironmentSchema = z.object({
 
   DATABASE_URL: z.string().optional(),
   DIRECT_URL: z.string().optional(),
+  DB_DRIVER: z.preprocess((value) => value === "" ? undefined : value, z.enum(["pg", "neon"]).optional()),
 
   BETTER_AUTH_SECRET: z.string().optional(),
   BETTER_AUTH_URL: z.string().optional(),
@@ -45,6 +46,15 @@ const baseEnvironmentSchema = z.object({
 export type Environment = z.infer<typeof baseEnvironmentSchema>;
 export type EnvironmentInput = Record<string, string | undefined>;
 
+function isLocalOrPrivateHost(host: string): boolean {
+  const normalized = host.toLowerCase().replace(/^\[|\]$/g, "");
+  if (normalized === "localhost" || normalized.endsWith(".localhost") || normalized === "::1" || normalized.startsWith("fc") || normalized.startsWith("fd") || normalized.startsWith("fe8") || normalized.startsWith("fe9") || normalized.startsWith("fea") || normalized.startsWith("feb")) return true;
+  const parts = normalized.split(".").map(Number);
+  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return false;
+  const [a, b] = parts as [number, number, number, number];
+  return a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+}
+
 function isBuildSkip(input: EnvironmentInput): boolean {
   return input.SKIP_ENV_VALIDATION === "1" && input.NEXT_PHASE === BUILD_PHASE;
 }
@@ -73,6 +83,15 @@ export const environmentSchema = baseEnvironmentSchema.superRefine((data, contex
 
   if (data.NODE_ENV === "production" && !data.DATABASE_URL) {
     context.addIssue({ code: z.ZodIssueCode.custom, message: "DATABASE_URL is required in production.", path: ["DATABASE_URL"] });
+  }
+  if (data.NODE_ENV === "production") {
+    for (const name of ["DATABASE_URL", "DIRECT_URL"] as const) {
+      const value = data[name];
+      if (!value) continue;
+      try {
+        if (isLocalOrPrivateHost(new URL(value).hostname)) context.addIssue({ code: z.ZodIssueCode.custom, message: `${name} must not point to a local or private host in production.`, path: [name] });
+      } catch { /* Connection string parsing is handled by Prisma. */ }
+    }
   }
 
   const required = data.NODE_ENV === "development" || data.NODE_ENV === "production";
@@ -127,6 +146,10 @@ export function smtpConfigured(environment: Environment = getEnv()): boolean {
 
 export function parseEnvironment(input: EnvironmentInput = process.env): ReturnType<typeof environmentSchema.safeParse> {
   return environmentSchema.safeParse(input);
+}
+
+export function selectedDatabaseDriver(environment: Pick<Environment, "DB_DRIVER" | "NODE_ENV">): "pg" | "neon" {
+  return environment.DB_DRIVER ?? (environment.NODE_ENV === "production" ? "neon" : "pg");
 }
 
 export function formatEnvironmentIssues(error: z.ZodError): string[] {

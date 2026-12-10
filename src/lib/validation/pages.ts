@@ -30,6 +30,20 @@ const aboutExpertiseSchema = z.object({
     }).strict()
   ).min(1).max(6),
 }).strict();
+const capabilitiesSchema = z.object({
+  items: z.array(z.object({
+    title: text(160),
+    description: text(500),
+    logoMediaId: z.string().cuid().nullable().optional(),
+    logoAlt: optionalText(200).optional(),
+  }).strict()).length(3),
+}).strict();
+const trackRecordSchema = z.object({
+  heading: text(160),
+  intro: text(500),
+  partialListNote: text(300),
+  ctaText: text(160),
+}).strict();
 
 const aboutCredentialItemSchema = z.object({
   id: z.string().min(1).max(40),
@@ -49,8 +63,9 @@ const aboutCredentialsSchema = z.object({
 }).strict();
 
 export const pageSectionSchemas = {
-  home: { hero: heroSchema, showcase: homeShowcaseSchema, services: homeServicesSchema, projects: homeProjectsSchema, why: homeWhySchema, process: processSchema, specialty: homeSpecialtySchema, faq: homeFaqSchema, estimator: homeEstimatorSchema, cta: ctaSchema },
+  home: { hero: heroSchema, showcase: homeShowcaseSchema, services: homeServicesSchema, projects: homeProjectsSchema, why: homeWhySchema, process: processSchema, specialty: homeSpecialtySchema, faq: homeFaqSchema, estimator: homeEstimatorSchema, cta: ctaSchema, capabilities: capabilitiesSchema },
   about: { story: aboutStorySchema, mission: textSectionSchema, journey: aboutJourneySchema, expertise: aboutExpertiseSchema, credentials: aboutCredentialsSchema },
+  trackRecord: { trackRecord: trackRecordSchema },
 } as const;
 
 export const pageSectionInputSchema = z.discriminatedUnion("sectionKey", [
@@ -64,11 +79,13 @@ export const pageSectionInputSchema = z.discriminatedUnion("sectionKey", [
   z.object({ pageKey: z.literal("home"), sectionKey: z.literal("faq"), content: homeFaqSchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("home"), sectionKey: z.literal("estimator"), content: homeEstimatorSchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("home"), sectionKey: z.literal("cta"), content: ctaSchema, isVisible: z.boolean() }).strict(),
+  z.object({ pageKey: z.literal("home"), sectionKey: z.literal("capabilities"), content: capabilitiesSchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("about"), sectionKey: z.literal("story"), content: aboutStorySchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("about"), sectionKey: z.literal("mission"), content: textSectionSchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("about"), sectionKey: z.literal("journey"), content: aboutJourneySchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("about"), sectionKey: z.literal("expertise"), content: aboutExpertiseSchema, isVisible: z.boolean() }).strict(),
   z.object({ pageKey: z.literal("about"), sectionKey: z.literal("credentials"), content: aboutCredentialsSchema, isVisible: z.boolean() }).strict(),
+  z.object({ pageKey: z.literal("trackRecord"), sectionKey: z.literal("trackRecord"), content: trackRecordSchema, isVisible: z.boolean() }).strict(),
 ]);
-export const pageSectionIdSchema = z.object({ pageKey: z.enum(["home", "about"]), sectionKey: z.string().min(1).max(40) }).strict();
+export const pageSectionIdSchema = z.object({ pageKey: z.enum(["home", "about", "trackRecord"]), sectionKey: z.string().min(1).max(40) }).strict();
 export type PageSectionInput = z.infer<typeof pageSectionInputSchema>;

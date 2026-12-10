@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 import { businessHoursSchema, isAllowedMapEmbedUrl, type BusinessHours } from "@/lib/validation/settings";
 
 const socialLinkSchema = z.object({ label: z.string().trim().min(1).max(40), url: z.string().url().max(500) }).strict();
@@ -18,6 +19,7 @@ export type PublicSiteSettings = {
   whatsappNumber: string | null;
   whatsappMessage: string | null;
   responseTimeText: string | null;
+  companyProfileUrl: string | null;
   address: string | null;
   mapEmbedUrl: string | null;
   businessHours: BusinessHours | null;
@@ -34,6 +36,7 @@ const publicSettingsSelect = {
   whatsappNumber: true,
   whatsappMessage: true,
   responseTimeText: true,
+  companyProfileUrl: true,
   address: true,
   mapEmbedUrl: true,
   businessHours: true,
@@ -48,6 +51,7 @@ async function readPublicSettings(): Promise<PublicSiteSettings | null> {
 
   return {
     ...row,
+    companyProfileUrl: row.companyProfileUrl?.startsWith("https://") ? row.companyProfileUrl : null,
     mapEmbedUrl: row.mapEmbedUrl && isAllowedMapEmbedUrl(row.mapEmbedUrl) ? row.mapEmbedUrl : null,
     businessHours: businessHoursSchema.safeParse(row.businessHours).data ?? null,
     socials: socialLinkSchema.array().safeParse(row.socials).data ?? [],
@@ -55,4 +59,4 @@ async function readPublicSettings(): Promise<PublicSiteSettings | null> {
   };
 }
 
-export const getPublicSettings = unstable_cache(readPublicSettings, ["site-settings"], { tags: ["settings"], revalidate: 3600 });
+export const getPublicSettings = unstable_cache(() => retryRead(readPublicSettings), ["site-settings"], { tags: ["settings"], revalidate: 3600 });

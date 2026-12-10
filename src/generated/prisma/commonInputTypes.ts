@@ -304,11 +304,28 @@ export type EnumPublishStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPublishStatusFilter<$PrismaModel>
 }
 
+export type EnumProjectWorkGroupFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectWorkGroup | Prisma.EnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectWorkGroupFilter<$PrismaModel> | $Enums.ProjectWorkGroup
+}
+
 export type EnumProjectStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ProjectStatus | Prisma.EnumProjectStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ProjectStatus[] | Prisma.ListEnumProjectStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.ProjectStatus[] | Prisma.ListEnumProjectStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumProjectStatusFilter<$PrismaModel> | $Enums.ProjectStatus
+}
+
+export type EnumProjectWorkGroupWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectWorkGroup | Prisma.EnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectWorkGroupWithAggregatesFilter<$PrismaModel> | $Enums.ProjectWorkGroup
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectWorkGroupFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectWorkGroupFilter<$PrismaModel>
 }
 
 export type EnumProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -899,11 +916,28 @@ export type NestedEnumPublishStatusWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumPublishStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumProjectWorkGroupFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectWorkGroup | Prisma.EnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectWorkGroupFilter<$PrismaModel> | $Enums.ProjectWorkGroup
+}
+
 export type NestedEnumProjectStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ProjectStatus | Prisma.EnumProjectStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ProjectStatus[] | Prisma.ListEnumProjectStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.ProjectStatus[] | Prisma.ListEnumProjectStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumProjectStatusFilter<$PrismaModel> | $Enums.ProjectStatus
+}
+
+export type NestedEnumProjectWorkGroupWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectWorkGroup | Prisma.EnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectWorkGroup[] | Prisma.ListEnumProjectWorkGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectWorkGroupWithAggregatesFilter<$PrismaModel> | $Enums.ProjectWorkGroup
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectWorkGroupFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectWorkGroupFilter<$PrismaModel>
 }
 
 export type NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel = never> = {

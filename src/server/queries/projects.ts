@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 
 import type { MediaKind, Prisma, ProjectStatus } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type PublishedProjectMedia = {
   id: string;
@@ -148,14 +149,14 @@ async function readPublishedProjects(filters: PublishedProjectFilters & { isFeat
 
 export function getPublishedProjects(filters: PublishedProjectFilters & { isFeatured?: boolean } = {}): Promise<PublishedProject[]> {
   const key = JSON.stringify(filters);
-  return unstable_cache(() => readPublishedProjects(filters), ["published-projects", key], { tags: ["projects"], revalidate: 3600 })();
+  return unstable_cache(() => retryRead(() => readPublishedProjects(filters)), ["published-projects", key], { tags: ["projects"], revalidate: 3600 })();
 }
 
 async function readPublishedProjectCount(): Promise<number> {
   return prisma.project.count({ where: publishedProjectWhere() });
 }
 
-export const getPublishedProjectCount = unstable_cache(readPublishedProjectCount, ["published-project-count"], { tags: ["projects"], revalidate: 3600 });
+export const getPublishedProjectCount = unstable_cache(() => retryRead(readPublishedProjectCount), ["published-project-count"], { tags: ["projects"], revalidate: 3600 });
 
 async function readPublishedProjectsPage(filters: PublishedProjectFilters, page: number, pageSize: number): Promise<PublishedProjectsPage> {
   const safePage = Math.max(1, Math.floor(page));
@@ -174,7 +175,7 @@ async function readPublishedProjectsPage(filters: PublishedProjectFilters, page:
 export function getPublishedProjectsPage(filters: PublishedProjectFilters = {}, page = 1, pageSize = 9): Promise<PublishedProjectsPage> {
   const key = JSON.stringify({ filters, page, pageSize });
   const tags = ["projects", ...(filters.serviceSlug ? [`service:${filters.serviceSlug}`] : [])];
-  return unstable_cache(() => readPublishedProjectsPage(filters, page, pageSize), ["published-projects-page", key], { tags, revalidate: 3600 })();
+  return unstable_cache(() => retryRead(() => readPublishedProjectsPage(filters, page, pageSize)), ["published-projects-page", key], { tags, revalidate: 3600 })();
 }
 
 async function readPublishedProjectYears(): Promise<number[]> {
@@ -182,7 +183,7 @@ async function readPublishedProjectYears(): Promise<number[]> {
   return [...new Set(rows.flatMap((row) => row.year === null ? [] : [row.year]))];
 }
 
-export const getPublishedProjectYears = unstable_cache(readPublishedProjectYears, ["published-project-years"], { tags: ["projects"], revalidate: 3600 });
+export const getPublishedProjectYears = unstable_cache(() => retryRead(readPublishedProjectYears), ["published-project-years"], { tags: ["projects"], revalidate: 3600 });
 
 async function readPublishedProject(slug: string): Promise<PublishedProject | null> {
   const row = await prisma.project.findFirst({ where: { slug, publishStatus: "PUBLISHED" }, select: publicProjectSelect });

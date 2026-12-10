@@ -79,7 +79,7 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent" aria-hidden="true" />
                 <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-pill border border-white/20 bg-dark/65 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm"><FolderOpen size={14} aria-hidden="true" />{collection.items.length} {collection.items.length === 1 ? "item" : "items"}</span>
-                <span className="absolute inset-x-5 bottom-5 text-white sm:inset-x-6 sm:bottom-6"><span className="block font-heading text-2xl font-semibold sm:text-3xl">{collection.category.name}</span>{collection.year ? <span className="mt-1 block text-sm text-white/75">{collection.year}</span> : null}<span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-white/85">Browse collection <ArrowRight size={16} aria-hidden="true" /></span></span>
+                <span className="absolute inset-x-5 bottom-5 text-white sm:inset-x-6 sm:bottom-6"><span className="block font-sans text-[22px] font-semibold leading-tight tracking-tight sm:text-[28px]">{collection.category.name}</span>{collection.year ? <span className="mt-1 block text-sm text-white/75">{collection.year}</span> : null}<span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-white/85">Browse collection <ArrowRight size={16} aria-hidden="true" /></span></span>
               </Link>
             </HoverCard>
           </Reveal>
@@ -90,7 +90,7 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
                 type="button"
                 className="group w-full overflow-hidden rounded-card border bg-surface text-left shadow-soft focus-visible:outline-2 focus-visible:outline-brand-deep focus-visible:outline-offset-2"
                 onClick={() => setActiveIndex(index)}
-                aria-label={`View ${item.title}${item.mediaType === "VIDEO" ? " video" : " image"}`}
+                aria-label={`View gallery ${item.mediaType === "VIDEO" ? "video" : "image"} ${index + 1}`}
               >
                 <MaskImage>
                   <div className="relative aspect-[4/3] bg-surface-alt">
@@ -126,12 +126,6 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
                     )}
                   </div>
                 </MaskImage>
-                <span className="block p-4">
-                  <span className="block font-semibold">{item.title}</span>
-                  <span className="mt-1 block text-sm text-ink-muted">
-                    {item.category.name} · {item.year}
-                  </span>
-                </span>
               </button>
             </HoverCard>
           </Reveal>
@@ -139,7 +133,7 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
       </RevealGroup>
       <dialog
         ref={dialogRef}
-        aria-label="Gallery viewer"
+        aria-labelledby="gallery-viewer-title"
         onCancel={(event) => {
           event.preventDefault();
           closeViewer();
@@ -152,12 +146,14 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
       >
         {active ? (
           <div className="flex max-h-[92vh] flex-col">
-            <div className="flex items-center justify-between gap-4 border-b border-white/15 p-3 sm:px-5">
-              <div className="min-w-0">
-                <p className="truncate font-semibold">{active.title}</p>
-                <p className="text-sm text-white/65">
-                  {active.category.name} · {active.year}
-                </p>
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-charcoal px-4 py-3 sm:px-6">
+              <div className="flex min-w-0 items-center gap-3">
+                <h2 id="gallery-viewer-title" className="truncate font-heading text-lg font-semibold tracking-tight text-white sm:text-xl">
+                  {active.category.name}
+                </h2>
+                <span className="shrink-0 rounded-pill border border-white/20 bg-white/5 px-3 py-1 text-xs font-semibold tabular-nums tracking-wide text-white/75">
+                  {active.year}
+                </span>
               </div>
               <button
                 ref={closeRef}
@@ -226,11 +222,8 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
                 </>
               ) : null}
             </div>
-            <p className="border-t border-white/15 px-5 py-3 text-sm text-white/70">
-              {active.caption || `${active.title} · ${active.category.name} · ${active.year}`}
-            </p>
             <p
-              className="border-t border-white/15 px-5 py-3 text-sm text-white/70"
+              className="border-t border-white/10 px-5 py-2.5 text-center text-xs font-medium tabular-nums text-white/60"
               aria-live="polite"
             >
               {(activeIndex ?? 0) + 1} of {items.length}

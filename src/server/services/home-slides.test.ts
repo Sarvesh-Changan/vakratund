@@ -7,6 +7,7 @@ const homeSlideCreate = vi.hoisted(() => vi.fn());
 const homeSlideUpdate = vi.hoisted(() => vi.fn());
 const homeSlideDelete = vi.hoisted(() => vi.fn());
 const homeSlideCount = vi.hoisted(() => vi.fn());
+const homeSlideAggregate = vi.hoisted(() => vi.fn());
 const mediaAssetFindUnique = vi.hoisted(() => vi.fn());
 const pageSectionFindUnique = vi.hoisted(() => vi.fn());
 const pageSectionUpsert = vi.hoisted(() => vi.fn());
@@ -23,6 +24,7 @@ vi.mock("@/lib/db/client", () => ({
       update: homeSlideUpdate,
       delete: homeSlideDelete,
       count: homeSlideCount,
+      aggregate: homeSlideAggregate,
     },
     mediaAsset: {
       findUnique: mediaAssetFindUnique,
@@ -119,16 +121,19 @@ describe("home-slides services", () => {
     it("creates slide with auto-incremented sortOrder at the end", async () => {
       mediaAssetFindUnique.mockResolvedValue({
         id: "media-1",
+        folder: "vakratund/home",
         publicId: "vakratund/home/crane-1",
         kind: "IMAGE",
       });
-      homeSlideFindFirst.mockResolvedValue({ sortOrder: 5 });
+      homeSlideAggregate.mockResolvedValue({ _max: { sortOrder: 5 } });
       homeSlideCreate.mockResolvedValue({
         id: "slide-1",
         mediaId: "media-1",
         alt: "A construction crane",
         sortOrder: 6,
         isActive: true,
+        createdAt: new Date("2025-01-01T00:00:00Z"),
+        updatedAt: new Date("2025-01-01T00:00:00Z"),
       });
 
       const slide = await createHomeSlide(
@@ -199,6 +204,8 @@ describe("home-slides services", () => {
         id: "slide-1",
         alt: "Updated alt text",
         title: "Updated title",
+        createdAt: new Date("2025-01-01T00:00:00Z"),
+        updatedAt: new Date("2025-01-01T00:00:00Z"),
       });
 
       const result = await updateHomeSlide(
@@ -239,25 +246,22 @@ describe("home-slides services", () => {
 
   describe("toggleHomeSlideActive & reorderHomeSlide", () => {
     it("toggles active state", async () => {
-      homeSlideFindUnique.mockResolvedValue({ id: "slide-1", isActive: true });
-      homeSlideUpdate.mockResolvedValue({ id: "slide-1", isActive: false });
+      homeSlideFindUnique.mockResolvedValue({ id: "slide-1", isActive: true, sortOrder: 1 });
+      homeSlideFindFirst.mockResolvedValue({ id: "s1", sortOrder: 0 });
+      homeSlideUpdate.mockResolvedValue({ id: "slide-1", isActive: false, createdAt: new Date(), updatedAt: new Date() });
 
       const updated = await toggleHomeSlideActive("slide-1", false, "user-1");
       expect(updated.isActive).toBe(false);
-      expect(homeSlideUpdate).toHaveBeenCalledWith({
+      expect(homeSlideUpdate).toHaveBeenCalledWith(expect.objectContaining({
         where: { id: "slide-1" },
         data: { isActive: false },
-      });
+      }));
     });
 
     it("reorders slide up/down", async () => {
-      const slides = [
-        { id: "s1", sortOrder: 0 },
-        { id: "s2", sortOrder: 1 },
-        { id: "s3", sortOrder: 2 },
-      ];
-      homeSlideFindMany.mockResolvedValue(slides);
-      transaction.mockImplementation(async (callback) => callback({ homeSlide: { update: homeSlideUpdate } }));
+      homeSlideFindUnique.mockResolvedValue({ id: "s2", sortOrder: 1 });
+      homeSlideFindFirst.mockResolvedValue({ id: "s1", sortOrder: 0 });
+      transaction.mockResolvedValue([]);
 
       await reorderHomeSlide("s2", "up", "user-1");
       expect(transaction).toHaveBeenCalled();
@@ -268,12 +272,7 @@ describe("home-slides services", () => {
     it("returns default showcase settings when no record exists", async () => {
       pageSectionFindUnique.mockResolvedValue(null);
       const settings = await getHomeShowcaseSettings();
-      expect(settings).toEqual({
-        eyebrow: undefined,
-        heading: undefined,
-        speed: "normal",
-        pauseOnHover: true,
-      });
+      expect(settings).toEqual({ eyebrow: "", heading: "", speed: "normal", pauseOnHover: true });
     });
 
     it("updates showcase settings in PageSection home/showcase", async () => {

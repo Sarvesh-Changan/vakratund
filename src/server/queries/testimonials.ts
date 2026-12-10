@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 
 import type { MediaKind, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type PublishedTestimonialMedia = {
   id: string;
@@ -57,5 +58,5 @@ async function readPublishedTestimonials(): Promise<PublishedTestimonial[]> {
 }
 
 export function getPublishedTestimonials(): Promise<PublishedTestimonial[]> {
-  return unstable_cache(readPublishedTestimonials, ["published-testimonials"], { tags: ["testimonials"], revalidate: 3600 })();
+  return unstable_cache(() => retryRead(readPublishedTestimonials), ["published-testimonials"], { tags: ["testimonials"], revalidate: 3600 })();
 }

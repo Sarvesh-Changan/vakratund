@@ -1,8 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../src/generated/prisma/client.js";
+import { createDatabaseClient } from "../src/lib/db/create-client.ts";
 import { loadStandaloneEnv } from "../src/lib/standalone-env.js";
 
 type SeedEntry = {
@@ -64,9 +63,8 @@ export async function runHomeSliderSeed(options: { dryRun?: boolean } = {}) {
     throw new Error("DATABASE_URL is required to run the home slider seed.");
   }
 
-  const prisma = new PrismaClient({
-    adapter: new PrismaNeon({ connectionString: databaseUrl }),
-  });
+  const database = createDatabaseClient({ databaseUrl, announceTarget: true });
+  const prisma = database.client;
 
   try {
     // 1. Check existing slides to ensure idempotency
@@ -197,7 +195,7 @@ export async function runHomeSliderSeed(options: { dryRun?: boolean } = {}) {
 
     console.info(`\nSeed completed: ${processedCount} processed, ${skippedCount} skipped.`);
   } finally {
-    await prisma.$disconnect();
+    await database.close();
   }
 }
 

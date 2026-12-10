@@ -1,5 +1,33 @@
 # Runbook
 
+## Works on Wi-Fi but fails on mobile hotspot
+
+### Symptoms and cause
+
+The site works on a home router but local pages or Prisma report `ErrorEvent`, `Received network error or non-101 status code`, or a Prisma Neon `performIO` failure on a phone hotspot. The app's Neon adapter uses WebSockets, which require an HTTP 101 upgrade; some carrier networks, hotspot DNS filters, VPNs, or endpoint security tools interfere with that upgrade. Prisma CLI migration and Studio commands use `DIRECT_URL` via PostgreSQL TCP and are independent of the app adapter.
+
+### Diagnose and select a driver
+
+Run `npm run db:check`. It reports each check with elapsed time and a code, and masks the database hostname. It tests DNS A/AAAA, TCP port 5432, Neon HTTPS `SELECT 1`, a Neon WebSocket handshake, then Prisma `SELECT 1` through the selected and alternate drivers. `WebSocket blocked` with passing TCP means set `DB_DRIVER=pg` in `.env.local`. The default is `pg` for development and `neon` in production; an explicit `DB_DRIVER=pg` or `DB_DRIVER=neon` overrides that default. Leave Vercel's existing variables unchanged unless you intentionally need to override its driver.
+
+If TCP 5432 is blocked but HTTPS succeeds, use `DB_DRIVER=neon`. If DNS fails, try toggling airplane mode, reconnecting the hotspot, or using a trusted alternate DNS resolver. Check whether a VPN, antivirus web shield, corporate proxy, or firewall is filtering PostgreSQL TCP or WebSockets; temporarily test a trusted alternate network if policy allows.
+
+### Use local PostgreSQL with Docker
+
+Install Docker Desktop, then run:
+
+```powershell
+npm run db:local:up
+```
+
+In `.env.local`, point both `DATABASE_URL` and `DIRECT_URL` to `postgresql://vakratund_local:vakratund_local_only@localhost:5432/vakratund_dev?sslmode=disable` and set `DB_DRIVER=pg`. These credentials are only for the local container. Apply migrations and seed with `npm run db:local:migrate` and `npm run db:local:seed`. Run `npm run db:local:down` to stop the container; the named volume keeps local data.
+
+To switch back to Neon, restore the Neon pooled connection string in `DATABASE_URL` and the Neon direct connection string in `DIRECT_URL`, using `sslmode=verify-full` for explicit certificate verification. Keep `DB_DRIVER=pg` to continue using TCP, or change it to `DB_DRIVER=neon` to use WebSockets. Restart Next.js after changing the file. Keep connection strings in `.env.local` only; never paste or print them.
+
+Without Docker, install PostgreSQL for Windows from the [official PostgreSQL Windows download page](https://www.postgresql.org/download/windows/), create a local development database/user, and set both URLs to that local server with `sslmode=disable`. Use your locally chosen credentials and do not reuse the example Docker password.
+
+Destructive `npm run db:reset`, `npm run estimator:simplify -- --apply`, `npm run estimator:normalize -- --apply`, and `npm run auth:super-admin` refuse remote hosts by default. Scripts print only the masked target host; pass `--confirm-remote` only after verifying the target and backup.
+
 ## Retired Cloudinary content
 
 Existing assets are not deleted automatically. If cleanup is approved, delete the `vakratund/blog` folder manually from the Cloudinary Media Library/dashboard after confirming that no retained records or backups need those assets.
@@ -120,6 +148,10 @@ Standalone commands use the same precedence as Next.js: shell variables first, t
 - After confirming database connectivity, run `npm run db:seed`. The seed upserts the configured admin, refreshes its credential hash, enables it, and forces a password change. It prints only `admin user ready: SUPER_ADMIN` for that step.
 - To verify the seeded account in Prisma Studio, run `npm run db:studio`, open `User`, and confirm the configured admin row has role `SUPER_ADMIN`, `isActive` set to `true`, `emailVerified` set to `true`, and `mustChangePassword` set to `true`. Open the related `Account` row and confirm a credential account exists; never inspect, copy, or export its password hash.
 | EmailLog shows `FAILED` | SMTP or recipient failure | Inspect the non-PII `errorCode`, correct configuration, and use the lead detail retry action. |
+
+## Track Record content
+
+The Track Record is maintained separately from photo-based Projects. Apply the `TrackRecordEntry` migration, then run `npm run db:seed` to create or refresh the six source entries as drafts. The seed also refreshes the configured admin credentials and requires a password change. Publish approved entries at `/admin/track-record`; client names remain hidden unless permission to publish them is confirmed. Track Record entries are text-only and have no image uploads.
 
 ## Home slider deployment, seeding, and maintenance
 

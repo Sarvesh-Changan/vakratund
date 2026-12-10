@@ -5,6 +5,7 @@ import { unstable_cache } from "next/cache";
 import type { PricingMode } from "@/generated/prisma/client";
 import { localLandingSlugs } from "@/config/seo-landings";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type PublishedService = {
   id: string;
@@ -55,7 +56,7 @@ async function readPublishedServices(): Promise<PublishedService[]> {
   return rows.map(({ coverId, ...row }) => ({ ...row, pricingMode: pricingModeByServiceId.get(row.id) ?? null, cover: coverId ? mediaById.get(coverId) ?? null : null }));
 }
 
-export const getPublishedServices = unstable_cache(readPublishedServices, ["published-services"], { tags: ["services"], revalidate: 3600 });
+export const getPublishedServices = unstable_cache(() => retryRead(readPublishedServices), ["published-services"], { tags: ["services"], revalidate: 3600 });
 
 async function readPublishedService(slug: string): Promise<PublishedService | null> {
   const row = await prisma.service.findFirst({ where: { slug, status: "PUBLISHED" }, select: publicServiceSelect });
@@ -67,5 +68,5 @@ async function readPublishedService(slug: string): Promise<PublishedService | nu
 }
 
 export function getPublishedService(slug: string): Promise<PublishedService | null> {
-  return unstable_cache(() => readPublishedService(slug), ["published-service", slug], { tags: ["services", `service:${slug}`], revalidate: 3600 })();
+  return unstable_cache(() => retryRead(() => readPublishedService(slug)), ["published-service", slug], { tags: ["services", `service:${slug}`], revalidate: 3600 })();
 }

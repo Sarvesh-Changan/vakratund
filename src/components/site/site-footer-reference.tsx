@@ -65,6 +65,11 @@ export function SiteFooterReference({
               </Link>
             </li>
             <li>
+              <Link href="/track-record" className="hover:text-ink">
+                Track Record
+              </Link>
+            </li>
+            <li>
               <Link href="/gallery" className="hover:text-ink">
                 Gallery
               </Link>

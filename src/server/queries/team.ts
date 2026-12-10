@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 
 import type { MediaKind, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type PublishedTeamMember = {
   id: string;
@@ -36,5 +37,5 @@ async function readVisibleTeam(): Promise<PublishedTeamMember[]> {
 }
 
 export function getVisibleTeamMembers(): Promise<PublishedTeamMember[]> {
-  return unstable_cache(readVisibleTeam, ["visible-team"], { tags: ["team"], revalidate: 3600 })();
+  return unstable_cache(() => retryRead(readVisibleTeam), ["visible-team"], { tags: ["team"], revalidate: 3600 })();
 }

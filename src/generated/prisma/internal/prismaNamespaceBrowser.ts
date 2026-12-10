@@ -60,6 +60,7 @@ export const ModelName = {
   MediaAsset: 'MediaAsset',
   Service: 'Service',
   Project: 'Project',
+  TrackRecordEntry: 'TrackRecordEntry',
   ProjectMedia: 'ProjectMedia',
   GalleryCategory: 'GalleryCategory',
   GalleryYear: 'GalleryYear',
@@ -253,6 +254,10 @@ export const ProjectScalarFieldEnum = {
   floorsText: 'floorsText',
   scopeText: 'scopeText',
   year: 'year',
+  workGroup: 'workGroup',
+  periodLabel: 'periodLabel',
+  showOnTrackRecord: 'showOnTrackRecord',
+  trackRecordOrder: 'trackRecordOrder',
   status: 'status',
   progressPct: 'progressPct',
   isFeatured: 'isFeatured',
@@ -265,6 +270,24 @@ export const ProjectScalarFieldEnum = {
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const TrackRecordEntryScalarFieldEnum = {
+  id: 'id',
+  workDescription: 'workDescription',
+  scopeOfWork: 'scopeOfWork',
+  clientName: 'clientName',
+  showClientName: 'showClientName',
+  status: 'status',
+  statusDetails: 'statusDetails',
+  workGroup: 'workGroup',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TrackRecordEntryScalarFieldEnum = (typeof TrackRecordEntryScalarFieldEnum)[keyof typeof TrackRecordEntryScalarFieldEnum]
 
 
 export const ProjectMediaScalarFieldEnum = {
@@ -428,6 +451,7 @@ export const SiteSettingScalarFieldEnum = {
   whatsappNumber: 'whatsappNumber',
   whatsappMessage: 'whatsappMessage',
   responseTimeText: 'responseTimeText',
+  companyProfileUrl: 'companyProfileUrl',
   address: 'address',
   mapEmbedUrl: 'mapEmbedUrl',
   businessHours: 'businessHours',

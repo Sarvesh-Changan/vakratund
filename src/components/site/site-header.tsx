@@ -150,7 +150,7 @@ export function SiteHeader({ settings, services, overlayAtTop = false }: { setti
             <Link href="/" className="site-drawer-link" onClick={closeMenu}>Home</Link>
             <Link href="/about" className="site-drawer-link" onClick={closeMenu}>About</Link>
             <MobileServicesAccordion services={services} onRoute={closeMenu} />
-            {primaryNavigation.filter((item) => ["Projects", "Gallery", "Contact"].includes(item.label)).map((item) => <Link key={item.href} href={item.href} className="site-drawer-link" onClick={closeMenu}>{item.label}</Link>)}
+            {primaryNavigation.filter((item) => ["Projects", "Track Record", "Gallery", "Contact"].includes(item.label)).map((item) => <Link key={item.href} href={item.href} className="site-drawer-link" onClick={closeMenu}>{item.label}</Link>)}
           </nav>
           <div className="site-drawer-actions">
             <Link href="/estimate" className="site-drawer-quote" onClick={closeMenu}>Get Free Quote <ArrowRight size={18} aria-hidden="true" /></Link>
@@ -175,7 +175,7 @@ export function SiteHeader({ settings, services, overlayAtTop = false }: { setti
           <Link href="/" className={navLinkClass} onPointerEnter={dismissServices}>Home</Link>
           <Link href="/about" className={navLinkClass} onPointerEnter={dismissServices}>About</Link>
           <DesktopServicesNavigation services={services} phone={phone} navLinkClass={navLinkClass} closeToken={navHoverToken} />
-          {primaryNavigation.filter((item) => ["Projects", "Gallery", "Contact"].includes(item.label)).map((item) => <Link key={item.href} href={item.href} className={navLinkClass} onPointerEnter={dismissServices}>{item.label}</Link>)}
+          {primaryNavigation.filter((item) => ["Projects", "Track Record", "Gallery", "Contact"].includes(item.label)).map((item) => <Link key={item.href} href={item.href} className={navLinkClass} onPointerEnter={dismissServices}>{item.label}</Link>)}
         </nav>
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
           {phone ? <ContactLink href={phoneHref(phone)} eventType="CALL" context="header-phone" className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line px-3 text-sm font-semibold text-ink-muted hover:border-accent hover:text-ink"><Phone size={15} aria-hidden="true" /><span>Call</span></ContactLink> : null}

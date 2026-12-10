@@ -87,6 +87,11 @@ export type Service = Prisma.ServiceModel
  */
 export type Project = Prisma.ProjectModel
 /**
+ * Model TrackRecordEntry
+ * 
+ */
+export type TrackRecordEntry = Prisma.TrackRecordEntryModel
+/**
  * Model ProjectMedia
  * 
  */

@@ -6,7 +6,7 @@
 | Framework | Next.js (latest stable), App Router, React Server Components | SSR/SSG/ISR, Server Actions, metadata API, Vercel-native |
 | Language | TypeScript (strict) | Safety and maintainability |
 | Styling | Tailwind CSS + CSS variables for tokens | Fast, consistent, themeable |
-| Database | PostgreSQL on Neon (serverless, pooled) | Relational integrity, free tier, branching |
+| Database | PostgreSQL on Neon (serverless, pooled) | Relational integrity, free tier, branching; local development can use TCP PostgreSQL |
 | ORM | Prisma | Typed queries, migrations |
 | Auth | Better Auth (email + password, DB sessions, Prisma adapter) | Secure sessions, simple RBAC extension. *Verify against current docs; if unsuitable, record an ADR and use Auth.js.* |
 | Media | Cloudinary (signed uploads, `next/image` loader or `next-cloudinary`) | Transformations, CDN, video |
@@ -34,6 +34,9 @@ flowchart LR
   N -->|rate limit| DB[(Neon Postgres)]
   V -.->|WhatsApp / tel: links| W[WhatsApp / Phone]
 ```
+
+### Database driver selection
+The shared Prisma factory (`src/lib/db/create-client.ts`) reads `DATABASE_URL` and chooses the transport by `DB_DRIVER`. An explicit `pg` or `neon` always wins. With no override, development and tests use `@prisma/adapter-pg` over PostgreSQL TCP; production uses the existing `@prisma/adapter-neon` WebSocket adapter. This keeps Vercel's Neon runtime behavior unchanged and lets hotspot development avoid WebSocket upgrades. Prisma CLI uses `DIRECT_URL` from `prisma.config.ts` for migrations and Studio; those commands connect over PostgreSQL TCP independently of the application adapter.
 
 ## 3. Rendering strategy
 | Route group | Strategy | Revalidation |

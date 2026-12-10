@@ -1,13 +1,15 @@
-import { PrismaClient } from "../src/generated/prisma/client.ts";
-import { PrismaNeon } from "@prisma/adapter-neon";
 import { loadStandaloneEnv, validateStandaloneEnvironment } from "../src/lib/standalone-env.ts";
+import { createDatabaseClient } from "../src/lib/db/create-client.ts";
+import { assertDestructiveDatabaseTarget } from "../src/lib/db/safety.ts";
 
 const apply = process.argv.includes("--apply");
 const loaded = loadStandaloneEnv();
 const parsed = validateStandaloneEnvironment(loaded.environment);
 if (!parsed.success || !parsed.data.DATABASE_URL) throw new Error("DATABASE_URL is required.");
+if (apply) assertDestructiveDatabaseTarget(parsed.data.DATABASE_URL, process.argv.includes("--confirm-remote"));
 
-const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString: parsed.data.DATABASE_URL }) });
+const database = createDatabaseClient({ databaseUrl: parsed.data.DATABASE_URL, announceTarget: true });
+const prisma = database.client;
 const presetByKey: Record<string, { presets?: number[]; unitLabel?: string; shortHelp: string }> = {
   area: { presets: [600, 800, 1200, 1500], unitLabel: "sq ft", shortHelp: "A rough area is enough for an indicative range." },
   floors: { presets: [1, 2, 3, 4], unitLabel: "floors", shortHelp: "Choose the closest floor count." },
@@ -38,5 +40,5 @@ try {
   if (!apply) console.log("Dry run complete. Re-run with --apply to write these changes.");
   else console.log("Estimator simplification applied.");
 } finally {
-  await prisma.$disconnect();
+  await database.close();
 }

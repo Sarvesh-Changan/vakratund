@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/client";
+import { retryRead } from "@/lib/db/errors";
 
 export type PublishedFaq = {
   id: string;
@@ -30,5 +31,5 @@ async function readPublishedFaqs(serviceSlug?: string): Promise<PublishedFaq[]> 
 }
 
 export function getPublishedFaqs(serviceSlug?: string): Promise<PublishedFaq[]> {
-  return unstable_cache(() => readPublishedFaqs(serviceSlug), ["published-faqs", serviceSlug ?? "all"], { tags: ["faqs"], revalidate: 3600 })();
+  return unstable_cache(() => retryRead(() => readPublishedFaqs(serviceSlug)), ["published-faqs", serviceSlug ?? "all"], { tags: ["faqs"], revalidate: 3600 })();
 }

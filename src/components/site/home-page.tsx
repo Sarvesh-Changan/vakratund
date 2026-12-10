@@ -10,6 +10,7 @@ import { HomeSocialProof } from "./home-social-proof";
 import { HomeWhy } from "./home-why";
 import { HomeLeadership } from "./home-leadership";
 import { HomeWhereWeWork } from "./home-where-we-work";
+import { HomeCapabilities } from "./home-capabilities";
 
 export function HomePage({ data, slides = [] }: { data: HomePageData; slides?: PublicHomeSlide[] }) {
   return <>
@@ -17,6 +18,7 @@ export function HomePage({ data, slides = [] }: { data: HomePageData; slides?: P
     {data.heroVisible ? <HomeCredibilityStrip hero={data.hero} settings={data.settings} services={data.services} /> : null}
     {data.showcaseVisible ? <HomeSlider slides={slides} showcase={data.showcase} /> : null}
     <HomeWhereWeWork settings={data.settings} />
+    <HomeCapabilities items={data.capabilities} isVisible={data.capabilitiesVisible} />
     <HomeGallery items={data.featuredGallery} />
     <HomeSocialProof testimonials={data.testimonials} />
     {data.whyVisible ? <HomeWhy team={data.team} section={data.whySection} /> : null}

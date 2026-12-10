@@ -13,7 +13,7 @@ describe("buildWhatsAppHref", () => {
   });
 
   it("falls back to the first phone and default text", () => {
-    expect(buildWhatsAppHref({ phones: ["+91 90000 00000"], whatsappMessage: "" }, { pageTitle: "Home" })).toBe("https://wa.me/919000000000?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project.%0APage%3A%20Home");
+    expect(buildWhatsAppHref({ phones: ["+91 90000 00000"], whatsappMessage: "" }, { pageTitle: "Home" })).toBe("https://wa.me/919000000000?text=Hello%20Vakratund%20Construction%2C%20I%20would%20like%20to%20discuss%20a%20project.%0APage%3A%20Home");
   });
 
   it("returns null when settings or a usable number is missing", () => {

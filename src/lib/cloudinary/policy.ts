@@ -30,7 +30,7 @@ export const SECTION_POLICIES = {
 } as const satisfies Record<UploadSection, SectionPolicy>;
 
 export function normalizeUploadSection(value: string): UploadSection | null {
-  const candidate = value.trim().replace(/^\/+/, "").replace(/^vakratund\//, "");
+  const candidate = value.trim().replace(/^\/+/, "").replace(/\/+$/, "").replace(/^vakratund\//, "");
   return (UPLOAD_SECTIONS as readonly string[]).includes(candidate) ? (candidate as UploadSection) : null;
 }
 

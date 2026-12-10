@@ -1,11 +1,11 @@
-import { PrismaClient } from "../src/generated/prisma/client.ts";
-import { PrismaNeon } from "@prisma/adapter-neon";
 import { loadStandaloneEnv, validateStandaloneEnvironment } from "../src/lib/standalone-env.ts";
+import { createDatabaseClient } from "../src/lib/db/create-client.ts";
 
 const loaded = loadStandaloneEnv();
 const parsed = validateStandaloneEnvironment(loaded.environment);
 if (!parsed.success || !parsed.data.DATABASE_URL) throw new Error("DATABASE_URL is required.");
-const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString: parsed.data.DATABASE_URL }) });
+const database = createDatabaseClient({ databaseUrl: parsed.data.DATABASE_URL, announceTarget: true });
+const prisma = database.client;
 try {
   const services = await prisma.estimatorService.findMany({ include: { fields: { include: { options: true } }, rules: true } });
   const zones = await prisma.locationZone.findMany();
@@ -46,4 +46,4 @@ try {
     console.log(`  Convertible to a simple condition: ${rules.filter((rule) => canConvert(rule.condition)).length} safe one-comparison conditions.`);
   }
   if (!services.length) console.log("No estimator services found.");
-} finally { await prisma.$disconnect(); }
+} finally { await database.close(); }
