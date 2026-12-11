@@ -48,6 +48,8 @@ export function serializeJsonLd(value: JsonLdValue): string {
 }
 
 export function buildGeneralContractorJsonLd(settings: ResolvedSiteSettings, siteUrl = getSiteUrl()): JsonLdValue {
+  const hasConfirmedAddress = settings.address !== "Thane and Mumbai, Maharashtra" && Boolean(settings.address.trim());
+  const hours = openingHours(settings.businessHours);
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "GeneralContractor"],
@@ -55,21 +57,29 @@ export function buildGeneralContractorJsonLd(settings: ResolvedSiteSettings, sit
     name: settings.businessName,
     description: `${settings.businessName} provides civil engineering, PMC, turnkey development, structural repair and rehabilitation services across Thane and Mumbai.`,
     url: siteUrl,
+    logo: absoluteUrl("/vk_logo.png", siteUrl),
+    image: absoluteUrl("/vk_logo.png", siteUrl),
     telephone: settings.phones,
     foundingDate: String(settings.foundedYear),
-    openingHours: openingHours(settings.businessHours),
-    address: {
+    ...(hours.length ? { openingHours: hours } : {}),
+    ...(hasConfirmedAddress ? { address: {
       "@type": "PostalAddress",
       streetAddress: settings.address,
       addressLocality: "Thane",
       addressRegion: "Maharashtra",
       addressCountry: "IN",
-    },
+    } } : {}),
     areaServed: [
       { "@type": "City", name: "Thane" },
       { "@type": "City", name: "Mumbai" },
     ],
     sameAs: settings.socials.map((social) => social.url),
+    knowsAbout: ["Civil engineering", "Project management consultancy", "Turnkey project development", "Structural repairs and rehabilitation", "Structural strengthening", "Waterproofing", "Building construction", "Porta House fabrication"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Construction and civil engineering services",
+      itemListElement: ["Building Construction", "PMC & Turnkey Project Development", "Redevelopment Project Management", "Structural Repairs & Rehabilitation", "Piling Work & Foundation", "Waterproofing Solutions", "Damp Proofing", "Painting Works", "Plumbing & Drainage Works", "Interior Works", "Road Works", "Fabrication Work & Porta House"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+    },
   };
 }
 

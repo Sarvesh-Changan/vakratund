@@ -39,8 +39,7 @@ export function SiteFooterReference({
           <summary className="flex min-h-12 cursor-pointer items-center justify-between font-heading text-sm font-bold uppercase tracking-wide text-ink">Credentials &amp; addresses <span aria-hidden="true">+</span></summary>
           <div className="space-y-4 pb-4 pt-1 text-sm leading-6 text-ink-muted">
             <p className="font-semibold text-ink">{settings.businessName}</p>
-            <p><span className="font-semibold text-ink">Registered address</span><br />B/303, Ganraj Hts., B Bldg. CHSL., Opp. Aadrsh Nagar, Kolbad, Thane (W), Maharashtra, India - 400601</p>
-            <p><span className="font-semibold text-ink">Office address</span><br />402, Shree Shankar Villa CHSL, Opposite Mahajan Wadi Hall, Kharkar Ali, Thane (W) - 400601</p>
+            {settings.address ? <p><span className="font-semibold text-ink">Office address</span><br />{settings.address}</p> : null}
             <div className="flex gap-2">{settings.socials.map((social) => <a key={social.url} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="inline-flex size-11 items-center justify-center rounded-full border border-line"><ExternalLink size={17} aria-hidden="true" /></a>)}</div>
           </div>
         </details>
@@ -54,26 +53,7 @@ export function SiteFooterReference({
             {settings.businessName}
           </h2>
           <div className="mt-5 space-y-4 text-xs text-ink-muted">
-            <div>
-              <p className="font-bold text-ink text-xs uppercase tracking-wider">
-                Registered Address
-              </p>
-              <p className="mt-1.5 leading-relaxed">
-                B/303, Ganraj Hts., B Bldg. CHSL.,<br />
-                Opp. Aadrsh Nagar, Kolbad, Thane (W),<br />
-                Maharashtra, India - 400601
-              </p>
-            </div>
-            <div>
-              <p className="font-bold text-ink text-xs uppercase tracking-wider">
-                Office Address
-              </p>
-              <p className="mt-1.5 leading-relaxed">
-                402, Shree Shankar Villa CHSL,<br />
-                Opposite Mahajan Wadi Hall, Kharkar Ali,<br />
-                Thane (W) - 400601
-              </p>
-            </div>
+            {settings.address ? <div><p className="font-bold text-ink text-xs uppercase tracking-wider">Office Address</p><p className="mt-1.5 leading-relaxed">{settings.address}</p></div> : null}
           </div>
         </section>
         <nav aria-labelledby="footer-browse-heading">

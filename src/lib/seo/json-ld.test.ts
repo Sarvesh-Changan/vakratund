@@ -7,6 +7,9 @@ describe("JSON-LD builders", () => {
     const data = buildGeneralContractorJsonLd({ ...fallbackSiteSettings, socials: [{ label: "Website", url: "https://example.com/social" }] }, "https://example.com");
     expect(data).toMatchObject({ "@context": "https://schema.org", "@type": ["LocalBusiness", "GeneralContractor"], name: "M/s. Vakratund Construction", telephone: ["+919821502956", "+919359895322"], foundingDate: "2003", sameAs: ["https://example.com/social"] });
     expect(data).toHaveProperty("areaServed", [{ "@type": "City", name: "Thane" }, { "@type": "City", name: "Mumbai" }]);
+    expect(data).toHaveProperty("hasOfferCatalog.itemListElement.length", 12);
+    expect(data).not.toHaveProperty("address");
+    expect(data).not.toHaveProperty("openingHours");
   });
 
   it("builds absolute breadcrumb items", () => {
@@ -40,7 +43,7 @@ describe("JSON-LD builders", () => {
 
   it("parses every builder output and includes its required schema fields", () => {
     const builders: Array<{ type: string | string[]; data: JsonLdValue; required: string[] }> = [
-      { type: ["LocalBusiness", "GeneralContractor"], data: buildGeneralContractorJsonLd(fallbackSiteSettings, "https://example.com"), required: ["@context", "@type", "name", "telephone", "address", "openingHours", "areaServed", "sameAs", "foundingDate"] },
+      { type: ["LocalBusiness", "GeneralContractor"], data: buildGeneralContractorJsonLd(fallbackSiteSettings, "https://example.com"), required: ["@context", "@type", "name", "telephone", "areaServed", "sameAs", "foundingDate", "knowsAbout", "hasOfferCatalog"] },
       { type: "BreadcrumbList", data: buildBreadcrumbListJsonLd([{ name: "Home", item: "/" }], "https://example.com"), required: ["@context", "@type", "itemListElement"] },
       { type: "Service", data: buildServiceJsonLd({ name: "Repairs", description: "Repair work.", slug: "repairs", providerName: "Vakratund" }, "https://example.com"), required: ["@context", "@type", "name", "description", "url", "provider", "areaServed"] },
       { type: "FAQPage", data: buildFaqPageJsonLd([{ question: "Question?", answer: "Answer." }]), required: ["@context", "@type", "mainEntity"] },

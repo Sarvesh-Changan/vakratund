@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ServiceDetailPage } from "@/components/site/service-detail-page";
 import { resolveSiteSettings } from "@/config/site";
+import { isLocalLandingSlug } from "@/config/seo-landings";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getPublicSettings } from "@/server/queries/settings";
 import { getPublishedService, getPublishedServices } from "@/server/queries/services";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
     fallbackDescription: service.shortDesc,
     entitySeo: service,
     ogImage: service.cover ? { url: service.cover.url, alt: service.cover.alt } : null,
+    noIndex: isLocalLandingSlug(service.slug),
   });
 }
 

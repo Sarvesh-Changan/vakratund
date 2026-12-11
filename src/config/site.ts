@@ -29,7 +29,8 @@ export const fallbackSiteSettings: ResolvedSiteSettings = {
   whatsappMessage: "Hello Vakratund Construction, I would like to discuss a project.",
   responseTimeText: "Share your requirement and we will review the next useful step.",
   companyProfileUrl: "",
-  address: "Thane and Mumbai, Maharashtra",
+  // TODO(client): add the confirmed public office address in Settings.
+  address: "",
   mapEmbedUrl: "",
   businessHours: null,
   socials: [],

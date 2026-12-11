@@ -40,6 +40,8 @@ const baseEnvironmentSchema = z.object({
   TURNSTILE_SECRET_KEY: z.string().optional(),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().optional(),
   NEXT_PUBLIC_GA_ID: z.string().optional(),
+  NEXT_PUBLIC_GSC_VERIFICATION: z.string().trim().optional(),
+  NEXT_PUBLIC_BING_VERIFICATION: z.string().trim().optional(),
   IP_HASH_SECRET: z.string().optional(),
 });
 

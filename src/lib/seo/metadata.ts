@@ -52,24 +52,28 @@ export function buildMetadata(options: BuildMetadataOptions): Metadata {
   const noIndex = Boolean(options.noIndex || pageSeo?.noIndex);
   const canonical = canonicalUrl(options.path, pageSeo?.canonical, siteUrl);
   const imageUrl = absoluteUrl(image.url, siteUrl);
+  const brand = options.siteName || "Vakratund Construction";
+  const titleWithBrand = title.toLocaleLowerCase().endsWith("vakratund construction")
+    ? title
+    : `${title} | Vakratund Construction`;
 
   return {
     metadataBase: new URL(siteUrl),
-    title,
+    title: { absolute: titleWithBrand },
     description,
     alternates: { canonical },
     robots: noIndex ? { index: false, follow: options.noIndexFollow ?? false } : { index: true, follow: true },
     openGraph: {
       type: "website",
       url: canonical,
-      siteName: options.siteName || "Vakratund Construction",
-      title,
+      siteName: brand,
+      title: titleWithBrand,
       description,
       images: [{ url: imageUrl, alt: image.alt }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: titleWithBrand,
       description,
       images: [imageUrl],
     },

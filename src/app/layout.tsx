@@ -3,6 +3,7 @@ import type { Viewport } from "next";
 import localFont from "next/font/local";
 import { WebVitals } from "@/components/site/web-vitals";
 import { DEFAULT_OG_IMAGE_PATH, getSiteUrl } from "@/lib/seo/metadata";
+import { env } from "@/lib/env";
 import "./globals.css";
 
 const inter = localFont({
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
   description: "Civil engineering, PMC and turnkey project development since 2003.",
   openGraph: { type: "website", siteName: "Vakratund Construction", images: [{ url: DEFAULT_OG_IMAGE_PATH, alt: "Vakratund Construction" }] },
   twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE_PATH] },
+  verification: {
+    ...(env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+    ...(env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { "msvalidate.01": env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = {

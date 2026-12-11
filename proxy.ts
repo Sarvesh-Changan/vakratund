@@ -1,35 +1,62 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot-password", "/admin/reset-password"];
+function configuredCanonicalUrl(): URL | null {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!configured) return null;
+  try {
+    const url = new URL(configured);
+    return url.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ? url : null;
+  } catch {
+    return null;
+  }
+}
 
-function withAdminHeaders(response: NextResponse): NextResponse {
-  response.headers.set("X-Robots-Tag", "noindex");
-  response.headers.set("Cache-Control", "no-store");
+function isLocalHost(host: string): boolean {
+  return ["localhost", "127.0.0.1", "[::1]"].includes(host.toLowerCase());
+}
+
+function withRobotsHeaders(response: NextResponse, value: string): NextResponse {
+  response.headers.set("X-Robots-Tag", value);
   return response;
 }
 
-function nextWithAdminPath(request: NextRequest): NextResponse {
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-admin-request-path", `${request.nextUrl.pathname}${request.nextUrl.search}`);
-  return withAdminHeaders(NextResponse.next({ request: { headers: requestHeaders } }));
-}
-
-function hasSessionCookie(request: NextRequest): boolean {
-  return request.cookies.has("better-auth.session_token") || request.cookies.has("__Secure-better-auth.session_token");
-}
-
 export function proxy(request: NextRequest): NextResponse {
+  const canonicalBase = configuredCanonicalUrl();
   const pathname = request.nextUrl.pathname;
-  const isPublic = PUBLIC_ADMIN_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
-  if (isPublic || hasSessionCookie(request)) return nextWithAdminPath(request);
+  const requestHost = request.nextUrl.hostname.toLowerCase();
+  const isPreviewHost = requestHost.endsWith(".vercel.app");
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isThankYou = /(?:^|\/)(?:thank-you)(?:\/|$)/.test(pathname);
 
-  const loginUrl = new URL("/admin/login", request.url);
-  if (pathname.startsWith("/admin/") && pathname !== "/admin/login") {
-    loginUrl.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
+  if (isPreviewHost) {
+    const response = NextResponse.next();
+    if (canonicalBase) response.headers.set("Link", `<${new URL(pathname, canonicalBase).href}>; rel="canonical"`);
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
   }
-  return withAdminHeaders(NextResponse.redirect(loginUrl));
+
+  if (canonicalBase && !isLocalHost(requestHost) && requestHost !== canonicalBase.hostname.toLowerCase()) {
+    return NextResponse.redirect(new URL(`${pathname}${request.nextUrl.search}`, canonicalBase), 301);
+  }
+
+  const requestHeaders = new Headers(request.headers);
+  if (isAdmin) requestHeaders.set("x-admin-request-path", `${pathname}${request.nextUrl.search}`);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+
+  if (isAdmin) {
+    response.headers.set("Cache-Control", "no-store");
+    withRobotsHeaders(response, "noindex, nofollow, noarchive");
+  } else if (isThankYou) {
+    withRobotsHeaders(response, "noindex, nofollow");
+  } else if (request.nextUrl.search) {
+    const canonical = canonicalBase ? new URL(pathname, canonicalBase) : null;
+    if (canonical) response.headers.set("Link", `<${canonical.href}>; rel="canonical"`);
+    withRobotsHeaders(response, "noindex, follow");
+  }
+
+  return response;
 }
 
 export const config = {
-  matcher: "/admin/:path*",
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?)$).*)"],
 };

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  robots: { index: false, follow: false },
+  title: { absolute: "Admin | Vakratund Construction" },
+  robots: { index: false, follow: false, nocache: true },
 };
 
-export const dynamic = "force-dynamic";
-
 export default function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <main className="admin-shell admin-theme min-h-screen bg-bg text-ink">{children}</main>;
+  return children;
 }
