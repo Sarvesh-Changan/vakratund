@@ -1,5 +1,53 @@
 # Performance and accessibility report
 
+## Next.js 16 performance pass — 2026-12-11
+
+### Measurement status
+
+The production build was audited with Lighthouse CI configured for its mobile preset (simulated Slow 4G and 4× CPU), three runs per URL. The local Chrome worker completed `/` (three runs) and `/about` (one run), then stopped producing results while starting the second `/about` run. The captured reports are in `.lighthouseci/` locally and are intentionally ignored by Git. Desktop and the remaining routes therefore have no fresh local measurement. CI is configured to run the available route matrix on mobile and desktop in a clean Linux worker.
+
+These are current mobile results, not comparisons with the historical Playwright timings below. `JS` and `images` are Lighthouse compressed transfer bytes, rounded to KB. DB query count/time and INP are not exposed by the current app instrumentation; they are marked `not measured` rather than inferred. Lighthouse lab data does not produce field INP.
+
+| Route | Profile | Performance | LCP | CLS | TBT | JS KB | Image KB | Requests | DB queries / time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `/` | Mobile, median of 3 | 100 | 1.09s | 0.000 | 42ms | 184 | 14 | 24 | not measured |
+| `/` | Mobile, run 1 (outlier) | 84 | 1.09s | 0.030 | 605ms | 184 | 14 | 24 | not measured |
+| `/about` | Mobile, 1 run | 100 | 1.22s | 0.000 | 90ms | 212 | 55 | 30 | not measured |
+| `/services` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/services/building-construction` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/projects` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/projects/residential-commercial-building-kharkar-ali` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/track-record` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/gallery` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/gallery?category=building-construction` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/contact` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/estimate` | Mobile and desktop | not measured | — | — | — | — | — | — | not measured |
+| `/privacy` | Route is not implemented | — | — | — | — | — | — | — | — |
+
+The 150KB JS target is currently missed on both measured routes. Home's three-run median meets the score, LCP, CLS and TBT limits, but its first run exceeded TBT and fell to 84 performance; this is a reproducibility risk and the CI run must be reviewed. `/about` meets the captured Core Web Vitals lab thresholds but exceeds the JS budget. The 1.2MB initial image transfer budget is configured in Lighthouse CI; the two measured routes were below it. No INP claim is made.
+
+### Rendering modes before and after
+
+Before this pass, `/projects/[slug]` and `/estimate` were explicitly forced dynamic. Both now use the existing one-hour cache/ISR behavior; project detail pages are prerendered with `generateStaticParams`. `/contact`, `/gallery`, and `/track-record` remain request-rendered because they consume `searchParams` for project prefill or public filters. Their underlying settings, SEO, gallery and track-record reads are cached. Other public pages remain static or ISR as shown by the production build. Admin, API, sitemap and thank-you routes remain dynamic by design.
+
+| Route | Before | After production build |
+| --- | --- | --- |
+| `/`, `/about`, `/services`, service details, `/projects`, project details, `/estimate`, `/faqs`, `/testimonials`, design system | Static/ISR, except project details had a force-dynamic declaration | Static/ISR; project details are SSG; estimate is prerendered with 1h revalidation |
+| `/contact` | Dynamic due `searchParams` project prefill | Dynamic due `searchParams`; cached SEO/settings data |
+| `/gallery` and filtered gallery URLs | Dynamic due `searchParams` | Dynamic due `searchParams`; gallery query data is cached |
+| `/track-record` and filtered URLs | Dynamic due `searchParams` | Dynamic due `searchParams`; track-record/settings/page data is cached |
+
+### Changes and remaining targets
+
+- Added a Lighthouse CI matrix for implemented requested routes, mobile and desktop, with score, LCP, CLS, TBT, JS transfer and image transfer budgets. Added an opt-in Webpack bundle analyzer (`npm run analyze`, backed by `ANALYZE=true`) and explicit `lucide-react` package import optimization.
+- Moved the unused Google-hosted Allerta Stencil face out of the root layout; the public layout keeps the existing locally hosted Inter and Sora fonts.
+- Added Vercel region configuration `cle1` (Ohio/us-east-2), matching the current Neon database host region. Static cached responses remain CDN-served near visitors.
+- Existing public data reads already use Next's persistent cache with tags and one-hour revalidation; project edits invalidate both collection and per-project tags. Existing service invalidation tests cover tag/path refresh. Gallery landing data currently fans out into four parallel Prisma calls, above the requested three-query limit.
+- Server-Timing headers, structured cache hit/miss logs, per-route DB query/time telemetry, automated DB `EXPLAIN` verification, Cloudinary upload resizing, and an all-route mobile/desktop result set are not implemented/verified in this pass. Next's current `unstable_cache` wrapper does not expose a reliable hit/miss flag to the caller, so no cache status is fabricated. A small Web Vitals reporter logs LCP/INP/CLS in development; Vercel Speed Insights is wired but needs `NEXT_PUBLIC_SPEED_INSIGHTS=true` to enable it.
+- `npm run analyze` generated analyzer shells but its Webpack build could not fetch the Google Fonts imported by `/design-system/fonts` in this network-restricted environment, so it produced no usable bundle report. The E2E suite was interrupted after Neon returned `WEBSOCKET_UPGRADE_FAILED`; database-backed navigation assertions failed in that run.
+
+Manual follow-up: add the approved privacy policy content and route before measuring `/privacy`; confirm the production Neon region is still `us-east-2`, keep Vercel functions in `cle1` (or move both services to a nearer supported region together), run the Lighthouse CI matrix in GitHub Actions, and publish the service/project records used by detail-route audits. Inspect the route reports and optimize the measured 184–212KB JS before claiming the 150KB budget.
+
 ## Visual QA and responsive sweep — 2026-10-18
 
 The public route matrix was captured with Playwright against the production build at 360, 390, 768, 1024, 1280 and 1536px. The screenshots and per-route browser metrics are preserved in [`docs/visual-qa/`](visual-qa/). The sweep covers 15 public routes and 90 viewport captures:

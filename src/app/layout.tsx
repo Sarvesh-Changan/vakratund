@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Viewport } from "next";
 import localFont from "next/font/local";
-import { Allerta_Stencil } from "next/font/google";
+import { WebVitals } from "@/components/site/web-vitals";
 import { DEFAULT_OG_IMAGE_PATH, getSiteUrl } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -19,13 +19,6 @@ const sora = localFont({
   variable: "--font-sora",
   display: "swap",
 });
-const brandFont = Allerta_Stencil({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-brand",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: { default: "Vakratund Construction", template: "%s | Vakratund Construction" },
@@ -41,5 +34,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${sora.variable} ${brandFont.variable}`}><body className="min-h-screen">{children}</body></html>;
+  return <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${sora.variable}`}><body className="min-h-screen"><WebVitals />{children}</body></html>;
 }

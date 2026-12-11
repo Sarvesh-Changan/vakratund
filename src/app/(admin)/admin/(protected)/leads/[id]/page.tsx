@@ -186,19 +186,19 @@ export default async function LeadDetailPage({ params }: { params: Params }) {
                 <div className="mt-4 grid gap-4 lg:grid-cols-3">
                   <div>
                     <h3 className="text-sm font-semibold">Breakdown</h3>
-                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words text-xs text-ink-muted">
+                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap wrap-break-word text-xs text-ink-muted">
                       {safeJson(lead.quote.breakdown)}
                     </pre>
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold">Answers</h3>
-                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words text-xs text-ink-muted">
+                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap wrap-break-word text-xs text-ink-muted">
                       {safeJson(lead.quote.answers)}
                     </pre>
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold">Config snapshot</h3>
-                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words text-xs text-ink-muted">
+                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap wrap-break-word text-xs text-ink-muted">
                       {safeJson(lead.quote.configSnapshot)}
                     </pre>
                   </div>

@@ -26,7 +26,7 @@ export async function SiteShell({ children, settings: providedSettings, services
       <AnalyticsConsent gaId={process.env.NEXT_PUBLIC_GA_ID?.trim() || undefined} />
       <a href="#main-content" className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-control bg-brand px-4 py-3 font-semibold text-brand-ink shadow-raised transition-transform focus:translate-y-0">Skip to content</a>
       <SiteHeader settings={settings} services={services} overlayAtTop={overlayHeader} />
-      <main id="main-content" tabIndex={-1} className={overlayHeader ? "site-home-main site-page-load min-h-screen pb-20 md:pb-0" : "site-page-load min-h-screen pt-20 pb-20 md:pb-0"}>{children}</main>
+      <main id="main-content" tabIndex={-1} className={overlayHeader ? "site-home-main site-page-load min-h-screen pb-20 md:pb-0" : "site-page-load min-h-screen pt-14 pb-20 lg:pt-20 lg:pb-0"}>{children}</main>
       <SiteFooter settings={settings} services={services} />
       <GlobalCtas settings={settings} />
       {databaseUnavailable && process.env.NODE_ENV === "development" ? <DatabaseStatusBanner category="database_transport" /> : null}

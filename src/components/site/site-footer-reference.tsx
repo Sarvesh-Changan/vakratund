@@ -15,7 +15,37 @@ export function SiteFooterReference({
 }) {
   return (
     <footer className="section-light border-t">
-      <div className="mx-auto grid max-w-wide gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-wide px-4 py-6 sm:px-6 md:hidden">
+        <details className="border-b border-line py-1">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between font-heading text-sm font-bold uppercase tracking-wide text-ink">Browse <span aria-hidden="true">+</span></summary>
+          <ul className="grid gap-1 pb-3 text-sm text-ink-muted">
+            {([["About", "/about"], ["Projects", "/projects"], ["Track Record", "/track-record"], ["Gallery", "/gallery"], ["Testimonials", "/testimonials"]] as const).map(([label, href]) => <li key={href}><Link href={href} className="flex min-h-10 items-center">{label}</Link></li>)}
+          </ul>
+        </details>
+        <details className="border-b border-line py-1">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between font-heading text-sm font-bold uppercase tracking-wide text-ink">Services <span aria-hidden="true">+</span></summary>
+          <ul className="grid gap-1 pb-3 text-sm text-ink-muted">
+            {services.slice(0, 6).map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`} className="flex min-h-10 items-center">{service.title}</Link></li>)}
+          </ul>
+        </details>
+        <details className="border-b border-line py-1">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between font-heading text-sm font-bold uppercase tracking-wide text-ink">Contact <span aria-hidden="true">+</span></summary>
+          <div className="space-y-4 pb-4 pt-1 text-sm leading-6 text-ink-muted">
+            <p className="flex gap-3"><MapPin className="mt-1 shrink-0 text-accent-ink" size={17} aria-hidden="true" /><span>{settings.address}</span></p>
+            <ul className="space-y-2">{settings.phones.map((phone) => <li key={phone}><ContactLink href={phoneHref(phone)} eventType="CALL" context="footer-phone-mobile" className="inline-flex min-h-10 items-center gap-3"><Phone className="shrink-0 text-accent-ink" size={17} aria-hidden="true" />{phone}</ContactLink></li>)}{settings.email ? <li><a href={`mailto:${settings.email}`} className="inline-flex min-h-10 items-center gap-3 break-all"><Mail className="shrink-0 text-accent-ink" size={17} aria-hidden="true" />{settings.email}</a></li> : null}</ul>
+          </div>
+        </details>
+        <details className="border-b border-line py-1">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between font-heading text-sm font-bold uppercase tracking-wide text-ink">Credentials &amp; addresses <span aria-hidden="true">+</span></summary>
+          <div className="space-y-4 pb-4 pt-1 text-sm leading-6 text-ink-muted">
+            <p className="font-semibold text-ink">{settings.businessName}</p>
+            <p><span className="font-semibold text-ink">Registered address</span><br />B/303, Ganraj Hts., B Bldg. CHSL., Opp. Aadrsh Nagar, Kolbad, Thane (W), Maharashtra, India - 400601</p>
+            <p><span className="font-semibold text-ink">Office address</span><br />402, Shree Shankar Villa CHSL, Opposite Mahajan Wadi Hall, Kharkar Ali, Thane (W) - 400601</p>
+            <div className="flex gap-2">{settings.socials.map((social) => <a key={social.url} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="inline-flex size-11 items-center justify-center rounded-full border border-line"><ExternalLink size={17} aria-hidden="true" /></a>)}</div>
+          </div>
+        </details>
+      </div>
+      <div className="mx-auto hidden max-w-wide gap-12 px-4 py-16 sm:px-6 md:grid md:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:py-24">
         <section aria-labelledby="footer-about-heading" className="text-left">
           <h2
             id="footer-about-heading"

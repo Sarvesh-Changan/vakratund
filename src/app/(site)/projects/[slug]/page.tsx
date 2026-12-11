@@ -27,7 +27,7 @@ import {
   getPublishedProjects,
 } from "@/server/queries/projects";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   try {

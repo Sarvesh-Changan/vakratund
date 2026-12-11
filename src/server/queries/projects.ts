@@ -191,7 +191,8 @@ async function readPublishedProject(slug: string): Promise<PublishedProject | nu
 }
 
 export function getPublishedProject(slug: string): Promise<PublishedProject | null> {
-  // Project detail pages must reflect the exact attached media set after an admin edit.
-  // Keep the listing queries cached, but always read the detail relation from the database.
-  return readPublishedProject(slug);
+  return unstable_cache(() => retryRead(() => readPublishedProject(slug)), ["published-project", slug], {
+    tags: ["projects", `project:${slug}`],
+    revalidate: 3600,
+  })();
 }

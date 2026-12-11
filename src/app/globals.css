@@ -3,6 +3,7 @@
 
 :root {
   --z-header: 30;
+  --z-filter-rail: 25;
   --z-backdrop: 60;
   --z-drawer: 61;
   --z-floating: 40;
@@ -73,9 +74,9 @@
   --type-h3: clamp(1.5rem, 1.2vw + 1rem, 2rem);
   --type-body: clamp(1rem, 0.25vw + 0.95rem, 1.125rem);
   --type-eyebrow: clamp(0.75rem, 0.3vw + 0.7rem, 0.875rem);
-  --section-space-compact: 3rem;
-  --section-space: 4rem;
-  --section-space-generous: 5rem;
+  --section-space-compact: 2.5rem;
+  --section-space: 3rem;
+  --section-space-generous: 3.5rem;
 }
 
 html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
@@ -83,6 +84,7 @@ body { min-width: 320px; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: max(16px, 1em); }
 img, video, iframe, canvas, svg { max-width: 100%; }
+.gallery-chip-rail { mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.5rem), transparent 100%); }
 
 .site-drawer-layer { position: fixed; inset: 0; z-index: var(--z-backdrop); isolation: isolate; }
 .site-drawer-backdrop {
@@ -255,7 +257,7 @@ body:has([role="dialog"][aria-modal="true"]) [data-floating-contact] { display: 
 }
 
 .brand-wordmark {
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--font-brand, var(--font-sora));
   letter-spacing: -0.025em;
   white-space: nowrap;
 }

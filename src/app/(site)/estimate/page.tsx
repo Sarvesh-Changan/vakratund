@@ -11,7 +11,6 @@ import { getPublicSettings } from "@/server/queries/settings";
 import { resolveSiteSettings } from "@/config/site";
 
 export const revalidate = 3600;
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageSeo = await getPublicSeo("/estimate").catch(() => null);

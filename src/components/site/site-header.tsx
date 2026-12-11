@@ -165,11 +165,11 @@ export function SiteHeader({ settings, services, overlayAtTop = false }: { setti
   ) : null;
 
   return <>
-    <header onFocusCapture={() => setHeaderVisible(true)} className={cn("fixed inset-x-3 top-3 z-[var(--z-header)] mx-auto h-16 max-w-[1300px] rounded-pill border text-ink shadow-soft transition-[transform,box-shadow] duration-300 motion-reduce:transition-none", transparent ? "border-line bg-white/90 backdrop-blur-xl" : "border-line bg-white/95 shadow-raised backdrop-blur-xl", !headerVisible && !menuOpen && "-translate-y-[calc(100%+1rem)]")}>
-      <div className="relative mx-auto flex h-full min-w-0 items-center justify-between gap-2 px-2 sm:gap-3 sm:px-5 lg:px-6">
+    <header onFocusCapture={() => setHeaderVisible(true)} className={cn("fixed inset-x-0 top-0 z-[var(--z-header)] mx-auto h-14 max-w-none border-x-0 border-t-0 text-ink shadow-none transition-[transform,box-shadow] duration-300 motion-reduce:transition-none lg:inset-x-3 lg:top-3 lg:h-16 lg:max-w-[1300px] lg:rounded-pill lg:border lg:shadow-soft", transparent ? "border-line bg-white/90 backdrop-blur-xl" : "border-line bg-white/95 backdrop-blur-xl lg:shadow-raised", !headerVisible && !menuOpen && "-translate-y-[calc(100%+1rem)]")}>
+      <div className="relative mx-auto flex h-full min-w-0 items-center justify-between gap-2 px-4 sm:gap-3 lg:px-6">
         <Link href="/" onClick={closeMenu} className="group flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-control" aria-label={`${settings.businessName} home`}>
-          <BrandLogo width={42} height={42} priority className="size-10 shrink-0" />
-          <span className="brand-wordmark min-w-0 truncate text-[17px] font-bold leading-none tracking-tight sm:text-xl">{settings.businessName.replace(/^M\/s\.\s*/, "")}</span>
+          <BrandLogo width={38} height={38} priority className="size-9 shrink-0" />
+          <span className="brand-wordmark min-w-0 truncate text-base font-bold leading-none tracking-tight sm:text-xl">{settings.businessName.replace(/^M\/s\.\s*/, "")}</span>
         </Link>
         <nav className={cn("hidden items-center gap-0.5 lg:flex", styles.desktopNav)} aria-label="Main">
           <Link href="/" className={navLinkClass} onPointerEnter={dismissServices}>Home</Link>

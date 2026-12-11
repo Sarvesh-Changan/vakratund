@@ -233,3 +233,16 @@ tooltip. Admin tables use sticky headers, dense spacing, real labeled switches,
 and responsive cards below 768px. Decorative blobs, animated reveals, and
 nonessential transitions are disabled in the admin scope.
 - Mobile-usable lead management (client will check leads on phone).
+# Mobile patterns
+
+These patterns apply to every public route below the desktop navigation breakpoint. Keep the existing brand fonts, color tokens, content, accessibility behavior, and reduced-motion support.
+
+- **Header:** below 1024px use a flat, full-width 56px header with a thin bottom border. Keep the logo mark and brand wordmark on one truncated line and use the existing 44px menu button and drawer. At 1024px and above retain the floating pill header.
+- **Spacing and type:** use 16px page gutters and 12px grid gaps on phones. Scale section padding down, use `clamp()` for titles (about 28–32px on phones), keep body text 15–16px, card titles 15–16px semibold, and captions near 12px. Preserve the configured brand font for the wordmark.
+- **Filter rails:** place a dark 40px Filters control before horizontally scrolling, scroll-snapped chips with 8px gaps. Active chips are filled; hide the scrollbar and provide an edge fade. Keep controls keyboard accessible and scroll the active chip into view. Open the full filter set in a bottom sheet with a focus trap. Filter selection is represented in URL search parameters. Only expose filters supported by stored content; gallery Interior/Exterior filtering remains out until that classification is available.
+- **Collection cards:** use 4:3 or 5:4 media with a bottom gradient, a two-line clamped title, a compact Browse collection link and arrow, and a rounded count badge at the top right. Use 2 columns below 768px, 3 columns from 768px to 1023px, and 4 columns from 1024px. Use `next/image` with accurate `sizes`, a blur placeholder, and lazy loading except for the first row.
+- **Bottom actions:** on phones show one white bottom bar with equal Call, WhatsApp, and filled Get Quote actions, safe-area padding, and minimum 44px targets. Hide it on `/estimate`, while the keyboard is open, when a drawer/dialog/lightbox is open, and while scrolling down; show it when scrolling up. Hide the separate floating WhatsApp control below 768px and reserve matching page bottom space.
+- **Grids:** use two columns for compact visual content (gallery collections and images, service tiles, team cards, related project thumbnails, home image rows, and stats tiles). Keep project cards with facts, Track Record cards, testimonials, FAQ accordions, forms, and legal content in one column.
+- **Filters:** use the filter rail and sheet on mobile where filter controls would otherwise wrap or crowd, including projects, Track Record, and FAQs. Keep the selected state reflected in the URL.
+- **Footer:** collapse Browse, Services, Contact, and Credentials into compact disclosure groups with large tap targets. Keep addresses readable and stack the legal row.
+- **Home:** stack sections with tighter spacing so the hero fits the first screen. Stack primary actions full width and keep the Call Now outline action visible on the peach hero background.

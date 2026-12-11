@@ -5,7 +5,7 @@
     "status": 200,
     "documentWidth": 360,
     "bodyWidth": 360,
-    "pageHeight": 5108,
+    "pageHeight": 4938,
     "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
@@ -16,7 +16,7 @@
     "status": 200,
     "documentWidth": 390,
     "bodyWidth": 390,
-    "pageHeight": 5080,
+    "pageHeight": 4882,
     "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
@@ -27,7 +27,7 @@
     "status": 200,
     "documentWidth": 768,
     "bodyWidth": 768,
-    "pageHeight": 3067,
+    "pageHeight": 3563,
     "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
@@ -38,7 +38,7 @@
     "status": 200,
     "documentWidth": 1024,
     "bodyWidth": 1024,
-    "pageHeight": 3119,
+    "pageHeight": 3627,
     "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
@@ -49,7 +49,7 @@
     "status": 200,
     "documentWidth": 1280,
     "bodyWidth": 1280,
-    "pageHeight": 2948,
+    "pageHeight": 3388,
     "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
@@ -60,7 +60,7 @@
     "status": 200,
     "documentWidth": 1536,
     "bodyWidth": 1536,
-    "pageHeight": 2953,
+    "pageHeight": 3393,
     "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0

@@ -131,7 +131,7 @@ export function LegacyAboutPage({ data }: { data: AboutPageData }) {
           ) : (
             <RevealGroup
               id="team-heading"
-              className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4"
             >
               {team.map((member) => (
                 <Reveal key={member.id}>
@@ -416,7 +416,7 @@ export function AboutPage({ data }: { data: AboutPageData }) {
               />
             </div>
           ) : (
-            <RevealGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <RevealGroup className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
               {team.map((member) => (
                 <Reveal key={member.id}>
                   <HoverCard className="group h-full rounded-card">

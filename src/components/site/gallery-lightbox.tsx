@@ -12,6 +12,8 @@ import type { PublishedGalleryCategory, PublishedGalleryItem } from "@/server/qu
 
 export type GalleryCategoryCollection = { category: PublishedGalleryCategory; year?: number; items: PublishedGalleryItem[]; cover: PublishedGalleryCategory["cover"] };
 
+const galleryBlur = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjYiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjY2RkNmU0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWIxYTJiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==";
+
 export function GalleryLightbox({ items, categories, categoryBaseHref }: { items: PublishedGalleryItem[]; categories?: GalleryCategoryCollection[]; categoryBaseHref?: string }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -65,21 +67,21 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
 
   return (
     <>
-      <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {categories ? categories.map((collection) => (
+      <RevealGroup className="gallery-collection-grid grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 md:gap-4">
+        {categories ? categories.map((collection, index) => (
           <Reveal key={collection.category.id}>
             <HoverCard className="h-full rounded-card">
               <Link
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-card border border-line bg-dark text-left shadow-soft focus-visible:outline-2 focus-visible:outline-brand-deep focus-visible:outline-offset-2"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-dark text-left shadow-soft focus-visible:outline-2 focus-visible:outline-brand-deep focus-visible:outline-offset-2 sm:rounded-card"
                 href={categoryBaseHref ? `${categoryBaseHref}${encodeURIComponent(collection.category.slug)}` : "#"}
                 aria-label={`Browse ${collection.category.name} gallery, ${collection.items.length} ${collection.items.length === 1 ? "item" : "items"}`}
               >
                 <div className="absolute inset-0 bg-dark">
-                  {collection.cover.mediaType === "VIDEO" ? <CloudVideoPoster src={collection.cover.url} alt={collection.cover.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <CloudImage src={collection.cover.url} alt={collection.cover.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  {collection.cover.mediaType === "VIDEO" ? <CloudVideoPoster src={collection.cover.url} alt={collection.cover.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <CloudImage src={collection.cover.url} alt={collection.cover.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" loading={index < 2 ? "eager" : "lazy"} placeholder="blur" blurDataURL={galleryBlur} className="object-cover transition-transform duration-700 group-hover:scale-105" />}
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent" aria-hidden="true" />
-                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-pill border border-white/20 bg-dark/65 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm"><FolderOpen size={14} aria-hidden="true" />{collection.items.length} {collection.items.length === 1 ? "item" : "items"}</span>
-                <span className="absolute inset-x-5 bottom-5 text-white sm:inset-x-6 sm:bottom-6"><span className="block font-sans text-[22px] font-semibold leading-tight tracking-tight sm:text-[28px]">{collection.category.name}</span>{collection.year ? <span className="mt-1 block text-sm text-white/75">{collection.year}</span> : null}<span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-white/85">Browse collection <ArrowRight size={16} aria-hidden="true" /></span></span>
+                <span className="absolute right-2 top-2 inline-flex min-h-8 items-center gap-1 rounded-pill border border-white/30 bg-dark/75 px-2.5 text-[11px] font-semibold text-white backdrop-blur-sm sm:right-3 sm:top-3 sm:min-h-9 sm:px-3 sm:text-xs"><FolderOpen size={13} aria-hidden="true" />{collection.items.length} items</span>
+                <span className="absolute inset-x-3 bottom-3 text-white sm:inset-x-5 sm:bottom-5"><span className="line-clamp-2 block font-sans text-sm font-semibold leading-tight tracking-tight sm:text-lg md:text-xl">{collection.category.name}</span>{collection.year ? <span className="mt-1 block text-xs text-white/75">{collection.year}</span> : null}<span className="mt-1.5 inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-white/90 sm:text-sm">Browse collection <ArrowRight size={14} aria-hidden="true" /></span></span>
               </Link>
             </HoverCard>
           </Reveal>
@@ -100,7 +102,7 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
                           src={item.url}
                           alt=""
                           fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                           data-hover-image
                           className="object-cover"
                         />
@@ -119,7 +121,10 @@ export function GalleryLightbox({ items, categories, categoryBaseHref }: { items
                         src={item.url}
                         alt=""
                         fill
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        loading={index < 2 ? "eager" : "lazy"}
+                        placeholder="blur"
+                        blurDataURL={galleryBlur}
                         data-hover-image
                         className="object-cover"
                       />

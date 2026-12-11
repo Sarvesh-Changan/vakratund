@@ -5,8 +5,8 @@
     "status": 200,
     "documentWidth": 360,
     "bodyWidth": 360,
-    "pageHeight": 2098,
-    "h1Count": 0,
+    "pageHeight": 1326,
+    "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
   },
@@ -16,8 +16,8 @@
     "status": 200,
     "documentWidth": 390,
     "bodyWidth": 390,
-    "pageHeight": 2098,
-    "h1Count": 0,
+    "pageHeight": 1326,
+    "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
   },
@@ -28,7 +28,7 @@
     "documentWidth": 768,
     "bodyWidth": 768,
     "pageHeight": 1563,
-    "h1Count": 0,
+    "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
   },
@@ -39,7 +39,7 @@
     "documentWidth": 1024,
     "bodyWidth": 1024,
     "pageHeight": 1426,
-    "h1Count": 0,
+    "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
   },
@@ -50,7 +50,7 @@
     "documentWidth": 1280,
     "bodyWidth": 1280,
     "pageHeight": 1366,
-    "h1Count": 0,
+    "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
   },
@@ -61,7 +61,7 @@
     "documentWidth": 1536,
     "bodyWidth": 1536,
     "pageHeight": 1366,
-    "h1Count": 0,
+    "h1Count": 1,
     "horizontalOverflow": false,
     "layoutShift": 0
   }
